@@ -17,10 +17,6 @@
  */
 package com.watabou.pixeldungeon.actors.hero;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashSet;
-
 import com.watabou.noosa.Camera;
 import com.watabou.noosa.Game;
 import com.watabou.noosa.audio.Sample;
@@ -32,11 +28,13 @@ import com.watabou.pixeldungeon.GamesInProgress;
 import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.actors.abilities.Ability;
 import com.watabou.pixeldungeon.actors.buffs.Barkskin;
 import com.watabou.pixeldungeon.actors.buffs.Bleeding;
 import com.watabou.pixeldungeon.actors.buffs.Blindness;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.Burning;
+import com.watabou.pixeldungeon.actors.buffs.Charm;
 import com.watabou.pixeldungeon.actors.buffs.Combo;
 import com.watabou.pixeldungeon.actors.buffs.Cripple;
 import com.watabou.pixeldungeon.actors.buffs.Fury;
@@ -49,10 +47,10 @@ import com.watabou.pixeldungeon.actors.buffs.Paralysis;
 import com.watabou.pixeldungeon.actors.buffs.Poison;
 import com.watabou.pixeldungeon.actors.buffs.Regeneration;
 import com.watabou.pixeldungeon.actors.buffs.Roots;
-import com.watabou.pixeldungeon.actors.buffs.Charm;
 import com.watabou.pixeldungeon.actors.buffs.SnipersMark;
 import com.watabou.pixeldungeon.actors.buffs.Vertigo;
 import com.watabou.pixeldungeon.actors.buffs.Weakness;
+import com.watabou.pixeldungeon.actors.mobs.Companion;
 import com.watabou.pixeldungeon.actors.mobs.Mob;
 import com.watabou.pixeldungeon.actors.mobs.npcs.NPC;
 import com.watabou.pixeldungeon.effects.CheckedCell;
@@ -68,9 +66,9 @@ import com.watabou.pixeldungeon.items.Item;
 import com.watabou.pixeldungeon.items.KindOfWeapon;
 import com.watabou.pixeldungeon.items.armor.Armor;
 import com.watabou.pixeldungeon.items.keys.GoldenKey;
+import com.watabou.pixeldungeon.items.keys.IronKey;
 import com.watabou.pixeldungeon.items.keys.Key;
 import com.watabou.pixeldungeon.items.keys.SkeletonKey;
-import com.watabou.pixeldungeon.items.keys.IronKey;
 import com.watabou.pixeldungeon.items.potions.Potion;
 import com.watabou.pixeldungeon.items.potions.PotionOfMight;
 import com.watabou.pixeldungeon.items.potions.PotionOfStrength;
@@ -82,10 +80,10 @@ import com.watabou.pixeldungeon.items.rings.RingOfHaste;
 import com.watabou.pixeldungeon.items.rings.RingOfShadows;
 import com.watabou.pixeldungeon.items.rings.RingOfThorns;
 import com.watabou.pixeldungeon.items.scrolls.Scroll;
+import com.watabou.pixeldungeon.items.scrolls.ScrollOfEnchantment;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfMagicMapping;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfRecharging;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
-import com.watabou.pixeldungeon.items.scrolls.ScrollOfEnchantment;
 import com.watabou.pixeldungeon.items.wands.Wand;
 import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
 import com.watabou.pixeldungeon.items.weapon.missiles.MissileWeapon;
@@ -108,15 +106,45 @@ import com.watabou.pixeldungeon.windows.WndResurrect;
 import com.watabou.pixeldungeon.windows.WndTradeItem;
 import com.watabou.utils.Bundle;
 import com.watabou.utils.Random;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashSet;
 
 public class Hero extends Char {
 	
-	private static final String TXT_LEAVE = "One does not simply leave Pixel Dungeon.";
+	// Class progression metrics
+	protected static class ActionMetrics {
+		public int meleeActions;
+		public int spellActions;
+		public int healingActions;
+		public int stealthActions;
+		public int tankingActions;
+		public int explorationActions;
+		public int supportActions;
+		public int controlActions;
+		
+		public void track(String actionType, int value) {
+			switch(actionType) {
+				case "melee" -> meleeActions += value;
+				case "spell" -> spellActions += value;
+				case "heal" -> healingActions += value;
+				case "stealth" -> stealthActions += value;
+				case "tank" -> tankingActions += value;
+				case "explore" -> explorationActions += value;
+				case "support" -> supportActions += value;
+				case "control" -> controlActions += value;
+			}
+		}
+	}
+	
+	private ActionMetrics metrics = new ActionMetrics();
+	
+	public void trackMetric(String actionType, int value) {
+		metrics.track(actionType, value);
+	}
+	private static final String TXT_LEAVE = "Your journey in NeverQuest continues...";
 	
 	private static final String TXT_LEVEL_UP = "level up!";
-	private static final String TXT_NEW_LEVEL = 
-		"Welcome to level %d! Now you are healthier and more focused. " +
-		"It's easier for you to hit enemies and dodge their attacks.";
 	
 	public static final String TXT_YOU_NOW_HAVE	= "You now have %s";
 	
@@ -136,9 +164,16 @@ public class Hero extends Char {
 	public HeroClass heroClass = HeroClass.ROGUE;
 	public HeroSubClass subClass = HeroSubClass.NONE;
 	
-	private int attackSkill = 10;
-	private int defenseSkill = 5;
+	// Four Pillars of Hollowroot Vale
+	public int durability = 12;   // D.A.D. - Durability (health, defense, physical resilience)
+	public int mysticism = 10;    // M.A.D. - Mysticism (mana, spell power, magical defense)
+	public int skill = 10;        // S.A.D. - Skill (accuracy, evasion, critical, stealth)
+	public int presence = 10;     // P.A.D. - Presence (charisma, awareness, companion power)
 	
+	// Additional stats
+	public int spellPower = 0;    // Magic amplification
+	public int defenseSkill = 0;  // Additional defense
+	public int attackSkill = 0;   // Additional attack bonus
 
 	public boolean ready = false;
 
@@ -156,13 +191,33 @@ public class Hero extends Char {
 	public MissileWeapon rangedWeapon = null;
 	public Belongings belongings;
 	
-	public int STR;
 	public boolean weakened = false;
-	
 	public float awareness;
 	
 	public int lvl = 1;
 	public int exp = 0;
+	
+	// Resource pools
+	public int manaPool = 50;
+	public int maxManaPool = 50;
+	public int staminaPool = 100;
+	public int maxStaminaPool = 100;
+	
+	// Companion system
+	public Companion activeCompanion;
+	public int companionLevel = 1;
+	
+	// Ability system
+	private ArrayList<Ability> abilities = new ArrayList<>();
+	
+	public void learnAbility(Ability ability) {
+		abilities.add(ability);
+		GLog.p("You have learned " + ability.name() + "!");
+	}
+	
+	public ArrayList<Ability> getAbilities() {
+		return abilities;
+	}
 	
 	private ArrayList<Mob> visibleEnemies; 
 	
@@ -170,39 +225,69 @@ public class Hero extends Char {
 		super();
 		name = "you";
 		
-		HP = HT = 20;
-		STR = STARTING_STR;
-		awareness = 0.1f;
-		
+		// Four Pillars base values
+		durability = 12;
+		mysticism = 10;
+		skill = 10;
+		presence = 10;
+
+		// Derived stats
+		HP = HT = durability * 3;
+		manaPool = maxManaPool = mysticism * 5;
+		staminaPool = maxStaminaPool = skill * 10;
+		awareness = 0.2f;
+
+		// Initialize advanced systems
 		belongings = new Belongings( this );
-		
-		visibleEnemies = new ArrayList<Mob>();
+		visibleEnemies = new ArrayList<>();
+
+		// Initialize companion system
+		activeCompanion = null;
+		companionLevel = 1;
+
+		// Initialize abilities
+		abilities = new ArrayList<>();
 	}
+	
+	// Advanced resource systems
 
 	public int STR() {
-		return weakened ? STR - 2 : STR;
+		return weakened ? durability - 2 : durability;
 	}
 
-	private static final String ATTACK		= "attackSkill";
-	private static final String DEFENSE		= "defenseSkill";
-	private static final String STRENGTH	= "STR";
-	private static final String LEVEL		= "lvl";
-	private static final String EXPERIENCE	= "exp";
+private static final String DURABILITY  = "durability";
+private static final String MYSTICISM   = "mysticism";
+private static final String SKILL       = "skill";
+private static final String PRESENCE    = "presence";
+private static final String LEVEL       = "lvl";
+private static final String EXPERIENCE  = "exp";
 	
 	@Override
 	public void storeInBundle( Bundle bundle ) {
 		super.storeInBundle( bundle );
 		
-		heroClass.storeInBundle( bundle );
-		subClass.storeInBundle( bundle );
-		
-		bundle.put( ATTACK, attackSkill );
-		bundle.put( DEFENSE, defenseSkill );
-		
-		bundle.put( STRENGTH, STR );
-		
+		bundle.put( "heroClass", heroClass.name() );
+		if (subClass != null) {
+			bundle.put( "subClass", subClass.name() );
+		}
+
+		bundle.put( DURABILITY, durability );
+		bundle.put( MYSTICISM, mysticism );
+		bundle.put( SKILL, skill );
+		bundle.put( PRESENCE, presence );
+
 		bundle.put( LEVEL, lvl );
 		bundle.put( EXPERIENCE, exp );
+		
+		// Store progression metrics
+		bundle.put( "meleeActions", metrics.meleeActions );
+		bundle.put( "spellActions", metrics.spellActions );
+		bundle.put( "healingActions", metrics.healingActions );
+		bundle.put( "stealthActions", metrics.stealthActions );
+		bundle.put( "tankingActions", metrics.tankingActions );
+		bundle.put( "explorationActions", metrics.explorationActions );
+		bundle.put( "supportActions", metrics.supportActions );
+		bundle.put( "controlActions", metrics.controlActions );
 		
 		belongings.storeInBundle( bundle );
 	}
@@ -211,17 +296,32 @@ public class Hero extends Char {
 	public void restoreFromBundle( Bundle bundle ) {
 		super.restoreFromBundle( bundle );
 		
-		heroClass = HeroClass.restoreInBundle( bundle );
-		subClass = HeroSubClass.restoreInBundle( bundle );
+		String heroClassName = bundle.getString( "heroClass" );
+		heroClass = HeroClass.valueOf( heroClassName );
 		
-		attackSkill = bundle.getInt( ATTACK );
-		defenseSkill = bundle.getInt( DEFENSE );
+		String subClassName = bundle.getString( "subClass" );
+		if (subClassName != null && !subClassName.isEmpty()) {
+			// subClass = HeroSubClass.valueOf( subClassName );
+		}
 		
-		STR = bundle.getInt( STRENGTH );
-		updateAwareness();
+
+		durability = bundle.getInt( DURABILITY );
+		mysticism = bundle.getInt( MYSTICISM );
+		skill = bundle.getInt( SKILL );
+		presence = bundle.getInt( PRESENCE );
 		
 		lvl = bundle.getInt( LEVEL );
 		exp = bundle.getInt( EXPERIENCE );
+		
+		// Restore progression metrics
+		metrics.meleeActions = bundle.getInt("meleeActions");
+		metrics.spellActions = bundle.getInt("spellActions");
+		metrics.healingActions = bundle.getInt("healingActions");
+		metrics.stealthActions = bundle.getInt("stealthActions");
+		metrics.tankingActions = bundle.getInt("tankingActions");
+		metrics.explorationActions = bundle.getInt("explorationActions");
+		metrics.supportActions = bundle.getInt("supportActions");
+		metrics.controlActions = bundle.getInt("controlActions");
 		
 		belongings.restoreFromBundle( bundle );
 	}
@@ -266,9 +366,9 @@ public class Hero extends Char {
 		
 		KindOfWeapon wep = rangedWeapon != null ? rangedWeapon : belongings.weapon;
 		if (wep != null) {
-			return (int)(attackSkill * accuracy * wep.acuracyFactor( this ));
+			return (int)(skill * accuracy * wep.acuracyFactor( this ));
 		} else {
-			return (int)(attackSkill * accuracy);
+			return (int)(skill * accuracy);
 		}
 	}
 	
@@ -287,7 +387,7 @@ public class Hero extends Char {
 		int aEnc = belongings.armor != null ? belongings.armor.STR - STR() : 0;
 		
 		if (aEnc > 0) {
-			return (int)(defenseSkill * evasion / Math.pow( 1.5, aEnc ));
+			return (int)(durability * evasion / Math.pow( 1.5, aEnc ));
 		} else {
 			
 			if (heroClass == HeroClass.ROGUE) {
@@ -296,9 +396,9 @@ public class Hero extends Char {
 					evasion *= 2;
 				}
 				
-				return (int)((defenseSkill - aEnc) * evasion);
+				return (int)((durability - aEnc) * evasion);
 			} else {
-				return (int)(defenseSkill * evasion);
+				return (int)(durability * evasion);
 			}
 		}
 	}
@@ -320,7 +420,7 @@ public class Hero extends Char {
 		if (wep != null) {	
 			dmg = wep.damageRoll( this );
 		} else {
-			dmg = STR() > 10 ? Random.IntRange( 1, STR() - 9 ) : 1;
+			dmg = durability > 10 ? Random.IntRange( 1, durability - 9 ) : 1;
 		}
 		return buff( Fury.class ) != null ? (int)(dmg * 1.5f) : dmg;
 	}
@@ -368,19 +468,9 @@ public class Hero extends Char {
 	}
 	
 	@Override
-	public boolean act() {
-		
+	protected boolean act() {
 		super.act();
 		
-		if (paralysed) {
-			
-			curAction = null;
-			
-			spendAndNext( TICK );
-			return false;
-		}
-		
-		checkVisibleMobs();
 		AttackIndicator.updateState();
 		
 		if (curAction == null) {
@@ -805,16 +895,24 @@ public class Hero extends Char {
 	public int attackProc( Char enemy, int damage ) {
 		KindOfWeapon wep = rangedWeapon != null ? rangedWeapon : belongings.weapon;
 		if (wep != null) {
-			
 			wep.proc( this, enemy, damage );
 			
+			// Track combat actions for class progression
+			if (rangedWeapon != null) {
+				metrics.track("ranged", 1);
+			} else if (wep instanceof MeleeWeapon) {
+				metrics.track("melee", 1);
+			} else if (wep instanceof Wand) {
+				metrics.track("spell", 1);
+			}
+			
 			switch (subClass) {
-			case GLADIATOR:
+			case DRAKESTRIKE_GUARDIAN -> {
 				if (wep instanceof MeleeWeapon) {
 					damage += Buff.affect( this, Combo.class ).hit( enemy, damage );
 				}
-				break;
-			case BATTLEMAGE:
+			}
+			case ABYSSAL_VOIDWALKER -> {
 				if (wep instanceof Wand) {
 					Wand wand = (Wand)wep;
 					if (wand.curCharges >= wand.maxCharges) {
@@ -830,12 +928,14 @@ public class Hero extends Char {
 					}
 					damage += wand.curCharges;
 				}
-			case SNIPER:
+			}
+			case SNIPER -> {
 				if (rangedWeapon != null) {
 					Buff.prolong( this, SnipersMark.class, attackDelay() * 1.1f ).object = enemy.id();
 				}
-				break;
-			default:
+			}
+			default -> {
+			}
 			}
 		}
 		
@@ -870,13 +970,13 @@ public class Hero extends Char {
 		restoreHealth = false;
 		super.damage( dmg, src );
 		
-		if (subClass == HeroSubClass.BERSERKER && 0 < HP && HP <= HT * Fury.LEVEL) {
+		if (subClass == HeroSubClass.ASSASSIN && 0 < HP && HP <= HT * Fury.LEVEL) {
 			Buff.affect( this, Fury.class );
 		}
 	}
 	
 	private void checkVisibleMobs() {
-		ArrayList<Mob> visible = new ArrayList<Mob>();
+		ArrayList<Mob> visible = new ArrayList<>();
 		
 		boolean newMob = false;
 		
@@ -1025,28 +1125,55 @@ public class Hero extends Char {
 			this.exp -= maxExp();
 			lvl++;
 			
-			HT += 5;
-			HP += 5;			
-			attackSkill++;
-			defenseSkill++;
-			
-			if (lvl < 10) {
-				updateAwareness();
+			// Four Pillars progression
+			durability += 2;
+			mysticism += 2;
+			skill += 2;
+			presence += 2;
+
+			// Update derived stats
+			HT = durability * 3;
+			HP = HT;
+			maxManaPool = mysticism * 5;
+			manaPool = maxManaPool;
+			maxStaminaPool = skill * 10;
+			staminaPool = maxStaminaPool;
+
+			// Class-specific pillar bonuses
+			switch (heroClass) {
+				case WARRIOR -> durability += 2;
+				case MAGE -> mysticism += 2;
+				case ROGUE -> skill += 2;
+				case HUNTRESS -> presence += 2;
+			}
+
+			// Update derived stats again after class bonus
+			HT = durability * 3;
+			HP = HT;
+			maxManaPool = mysticism * 5;
+			manaPool = maxManaPool;
+			maxStaminaPool = skill * 10;
+			staminaPool = maxStaminaPool;
+
+			// Companion progression
+			if (activeCompanion != null && lvl % 3 == 0) {
+				companionLevel++;
+				GLog.p("Your companion grows stronger!");
 			}
 			
+			updateAwareness();
 			levelUp = true;
 		}
 		
 		if (levelUp) {
-			
-			GLog.p( TXT_NEW_LEVEL, lvl );
+			GLog.p( "Welcome to level %d! Your power grows substantially!", lvl );
 			sprite.showStatus( CharSprite.POSITIVE, TXT_LEVEL_UP );
 			Sample.INSTANCE.play( Assets.SND_LEVELUP );
 			
 			Badges.validateLevelReached();
 		}
 		
-		if (subClass == HeroSubClass.WARLOCK) {
+		if (subClass == HeroSubClass.WARDEN) {
 			
 			int value = Math.min( HT - HP, 1 + (Dungeon.depth - 1) / 5 );
 			if (value > 0) {
@@ -1193,7 +1320,7 @@ public class Hero extends Char {
 		
 		int pos = Dungeon.hero.pos;
 		
-		ArrayList<Integer> passable = new ArrayList<Integer>();
+		ArrayList<Integer> passable = new ArrayList<>();
 		for (Integer ofs : Level.NEIGHBOURS8) {
 			int cell = pos + ofs;
 			if ((Level.passable[cell] || Level.avoid[cell]) && Dungeon.level.heaps.get( cell ) == null) {
@@ -1202,7 +1329,7 @@ public class Hero extends Char {
 		}
 		Collections.shuffle( passable );
 		
-		ArrayList<Item> items = new ArrayList<Item>( Dungeon.hero.belongings.backpack.items );
+		ArrayList<Item> items = new ArrayList<>( Dungeon.hero.belongings.backpack.items );
 		for (Integer cell : passable) {
 			if (items.isEmpty()) {
 				break;

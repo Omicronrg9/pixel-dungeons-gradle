@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -87,8 +83,8 @@ public class PointF {
 	}
 	
 	public PointF polar( float a, float l ) {
-		this.x = l * (float)Math.cos( a );
-		this.y = l * (float)Math.sin( a );
+		this.x = l * FloatMath.cos( a );
+		this.y = l * FloatMath.sin( a );
 		return this;
 	}
 	
@@ -122,7 +118,7 @@ public class PointF {
 	}
 	
 	public float length() {
-		return (float)Math.sqrt( x * x + y * y );
+		return FloatMath.sqrt( x * x + y * y );
 	}
 	
 	public static PointF sum( PointF a, PointF b ) {
@@ -140,7 +136,7 @@ public class PointF {
 	public static float distance( PointF a, PointF b ) {
 		float dx = a.x - b.x;
 		float dy = a.y - b.y;
-		return (float)Math.sqrt( dx * dx + dy * dy );
+		return FloatMath.sqrt( dx * dx + dy * dy );
 	}
 	
 	public static float angle( PointF start, PointF end ) {

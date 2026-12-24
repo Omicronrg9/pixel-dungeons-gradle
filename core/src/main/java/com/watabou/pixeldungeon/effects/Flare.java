@@ -17,7 +17,6 @@
  */
 package com.watabou.pixeldungeon.effects;
 
-import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -88,13 +87,13 @@ public class Flare extends Visual {
 		for (int i=0; i < nRays; i++) {
 			
 			float a = i * 3.1415926f * 2 / nRays;
-			v[0] = (float)Math.cos( a ) * radius;
-			v[1] = (float)Math.sin( a ) * radius;
+			v[0] = FloatMath.cos( a ) * radius;
+			v[1] = FloatMath.sin( a ) * radius;
 			vertices.put( v );
 			
 			a += 3.1415926f * 2 / nRays / 2;
-			v[0] = (float)Math.cos( a ) * radius;
-			v[1] = (float)Math.sin( a ) * radius;
+			v[0] = FloatMath.cos( a ) * radius;
+			v[1] = FloatMath.sin( a ) * radius;
 			vertices.put( v );
 			
 			indices.put( (short)0 );
@@ -102,7 +101,7 @@ public class Flare extends Visual {
 			indices.put( (short)(2 + i * 2) );
 		}
 		
-		((Buffer)indices).position( 0 );
+		indices.position( 0 );
 	}
 	
 	public Flare color( int color, boolean lightMode ) {

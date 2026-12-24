@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -20,8 +16,6 @@
  */
 
 package com.watabou.utils;
-
-import java.util.HashSet;
 
 public class Rect {
 
@@ -119,14 +113,6 @@ public class Rect {
 	
 	public Rect shrink() {
 		return shrink( 1 );
-	}
-
-	public HashSet<Point> getPoints() {
-		HashSet<Point> points = new HashSet<>(square()*2);
-		for (int i = left; i <= right; i++)
-			for (int j = top; j <= bottom; j++)
-				points.add(new Point(i, j));
-		return points;
 	}
 	
 }

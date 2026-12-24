@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,7 +17,6 @@
 
 package com.watabou.noosa;
 
-import java.nio.Buffer;
 import java.nio.FloatBuffer;
 
 import com.watabou.gltextures.SmartTexture;
@@ -47,9 +42,6 @@ public class NinePatch extends Visual {
 	
 	protected float nWidth;
 	protected float nHeight;
-
-	protected boolean flipHorizontal;
-	protected boolean flipVertical;
 	
 	public NinePatch( Object tx, int margin ) {
 		this( tx, margin, margin, margin, margin );
@@ -89,49 +81,39 @@ public class NinePatch extends Visual {
 	
 	protected void updateVertices() {
 
-		((Buffer)verticesBuffer).position( 0 );
+		verticesBuffer.position( 0 );
 		
 		float right = width - marginRight;
 		float bottom = height - marginBottom;
-
-		float outleft   = flipHorizontal ? outterF.right : outterF.left;
-		float outright  = flipHorizontal ? outterF.left : outterF.right;
-		float outtop    = flipVertical ? outterF.bottom : outterF.top;
-		float outbottom = flipVertical ? outterF.top : outterF.bottom;
-
-		float inleft    = flipHorizontal ? innerF.right : innerF.left;
-		float inright   = flipHorizontal ? innerF.left : innerF.right;
-		float intop     = flipVertical ? innerF.bottom : innerF.top;
-		float inbottom  = flipVertical ? innerF.top : innerF.bottom;
-
-		Quad.fill( vertices,
-				0, marginLeft, 0, marginTop, outleft, inleft, outtop, intop );
+		
+		Quad.fill( vertices, 
+			0, marginLeft, 0, marginTop, outterF.left, innerF.left, outterF.top, innerF.top );
 		verticesBuffer.put( vertices );
-		Quad.fill( vertices,
-				marginLeft, right, 0, marginTop, inleft, inright, outtop, intop );
+		Quad.fill( vertices, 
+			marginLeft, right, 0, marginTop, innerF.left, innerF.right, outterF.top, innerF.top );
 		verticesBuffer.put( vertices );
-		Quad.fill( vertices,
-				right, width, 0, marginTop, inright, outright, outtop, intop );
+		Quad.fill( vertices, 
+			right, width, 0, marginTop, innerF.right, outterF.right, outterF.top, innerF.top );
 		verticesBuffer.put( vertices );
-
-		Quad.fill( vertices,
-				0, marginLeft, marginTop, bottom, outleft, inleft, intop, inbottom );
+		
+		Quad.fill( vertices, 
+			0, marginLeft, marginTop, bottom, outterF.left, innerF.left, innerF.top, innerF.bottom );
 		verticesBuffer.put( vertices );
-		Quad.fill( vertices,
-				marginLeft, right, marginTop, bottom, inleft, inright, intop, inbottom );
+		Quad.fill( vertices, 
+			marginLeft, right, marginTop, bottom, innerF.left, innerF.right, innerF.top, innerF.bottom );
 		verticesBuffer.put( vertices );
-		Quad.fill( vertices,
-				right, width, marginTop, bottom, inright, outright, intop, inbottom );
+		Quad.fill( vertices, 
+			right, width, marginTop, bottom, innerF.right, outterF.right, innerF.top, innerF.bottom );
 		verticesBuffer.put( vertices );
-
-		Quad.fill( vertices,
-				0, marginLeft, bottom, height, outleft, inleft, inbottom, outbottom );
+		
+		Quad.fill( vertices, 
+			0, marginLeft, bottom, height, outterF.left, innerF.left, innerF.bottom, outterF.bottom );
 		verticesBuffer.put( vertices );
-		Quad.fill( vertices,
-				marginLeft, right, bottom, height, inleft, inright, inbottom, outbottom );
+		Quad.fill( vertices, 
+			marginLeft, right, bottom, height, innerF.left, innerF.right, innerF.bottom, outterF.bottom );
 		verticesBuffer.put( vertices );
-		Quad.fill( vertices,
-				right, width, bottom, height, inright, outright, inbottom, outbottom );
+		Quad.fill( vertices, 
+			right, width, bottom, height, innerF.right, outterF.right, innerF.bottom, outterF.bottom );
 		verticesBuffer.put( vertices );
 	}
 	
@@ -174,16 +156,6 @@ public class NinePatch extends Visual {
 	public float innerBottom() {
 		return height - marginBottom;
 	}
-
-	public void flipHorizontal(boolean value) {
-		flipHorizontal = value;
-		updateVertices();
-	}
-
-	public void flipVertical(boolean value) {
-		flipVertical = value;
-		updateVertices();
-	}
 	
 	public void size( float width, float height ) {
 		this.width = width;
@@ -203,8 +175,8 @@ public class NinePatch extends Visual {
 		script.camera( camera() );
 		
 		script.uModel.valueM4( matrix );
-		script.lighting(
-			rm, gm, bm, am,
+		script.lighting( 
+			rm, gm, bm, am, 
 			ra, ga, ba, aa );
 		
 		script.drawQuadSet( verticesBuffer, 9 );

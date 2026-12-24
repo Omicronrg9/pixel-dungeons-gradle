@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -28,12 +24,10 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.io.OutputStreamWriter;
-import java.io.PushbackInputStream;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.zip.GZIPInputStream;
-import java.util.zip.GZIPOutputStream;
+import java.util.Iterator;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -64,6 +58,18 @@ public class Bundle {
 		return data == null;
 	}
 	
+	public ArrayList<String> fields() {
+		ArrayList<String> result = new ArrayList<String>();
+		
+		@SuppressWarnings("unchecked")
+		Iterator<String> iterator = data.keys();
+		while (iterator.hasNext()) {
+			result.add( iterator.next() );
+		}
+		
+		return result;
+	}
+	
 	public boolean contains( String key ) {
 		return !data.isNull( key );
 	}
@@ -77,27 +83,11 @@ public class Bundle {
 	}
 	
 	public float getFloat( String key ) {
-		return (float)data.optDouble( key, 0.0 );
+		return (float)data.optDouble( key );
 	}
 	
 	public String getString( String key ) {
 		return data.optString( key );
-	}
-
-	public Class getClass( String key ) {
-		String clName =  getString(key).replace("class ", "");;
-		if (clName != null){
-			if (aliases.containsKey( clName )) {
-				clName = aliases.get( clName );
-			}
-			try {
-				Class cl = Class.forName( clName );
-				return cl;
-			} catch (ClassNotFoundException e) {
-				return null;
-			}
-		}
-		return null;
 	}
 	
 	public Bundle getBundle( String key ) {
@@ -105,7 +95,6 @@ public class Bundle {
 	}
 	
 	private Bundlable get() {
-		if (data == null) return null;
 		try {
 			String clName = getString( CLASS_NAME );
 			if (aliases.containsKey( clName )) {
@@ -120,17 +109,14 @@ public class Bundle {
 			} else {
 				return null;
 			}
-		} catch (ClassNotFoundException e ) {
+		} catch (Exception e) {
+			e = null;
 			return null;
-		} catch (InstantiationException e ) {
-			return null;
-		} catch (IllegalAccessException e ) {
-			return null;
-		}
+		}	
 	}
 	
 	public Bundlable get( String key ) {
-		return getBundle( key ).get();
+		return getBundle( key ).get();	
 	}
 	
 	public <E extends Enum<E>> E getEnum( String key, Class<E> enumClass ) {
@@ -182,29 +168,6 @@ public class Bundle {
 			return null;
 		}
 	}
-
-	public Class[] getClassArray( String key ) {
-		try {
-			JSONArray array = data.getJSONArray( key );
-			int length = array.length();
-			Class[] result = new Class[length];
-			for (int i=0; i < length; i++) {
-				String clName = array.getString( i ).replace("class ", "");
-				if (aliases.containsKey( clName )) {
-					clName = aliases.get( clName );
-				}
-				try {
-					Class cl = Class.forName( clName );
-					result[i] = cl;
-				} catch (ClassNotFoundException e) {
-					result[i] = null;
-				}
-			}
-			return result;
-		} catch (JSONException e) {
-			return null;
-		}
-	}
 	
 	public Collection<Bundlable> getCollection( String key ) {
 		
@@ -213,8 +176,7 @@ public class Bundle {
 		try {
 			JSONArray array = data.getJSONArray( key );
 			for (int i=0; i < array.length(); i++) {
-				Bundlable O = new Bundle( array.getJSONObject( i ) ).get();
-				if (O != null) list.add( O );
+				list.add( new Bundle( array.getJSONObject( i ) ).get() );
 			}
 		} catch (JSONException e) {
 			
@@ -248,14 +210,6 @@ public class Bundle {
 	}
 	
 	public void put( String key, String value ) {
-		try {
-			data.put( key, value );
-		} catch (JSONException e) {
-
-		}
-	}
-
-	public void put( String key, Class value ){
 		try {
 			data.put( key, value );
 		} catch (JSONException e) {
@@ -327,28 +281,14 @@ public class Bundle {
 			
 		}
 	}
-
-	public void put( String key, Class[] array ){
-		try {
-			JSONArray jsonArray = new JSONArray();
-			for (int i=0; i < array.length; i++) {
-				jsonArray.put( i, array[i] );
-			}
-			data.put( key, jsonArray );
-		} catch (JSONException e) {
-
-		}
-	}
 	
 	public void put( String key, Collection<? extends Bundlable> collection ) {
 		JSONArray array = new JSONArray();
 		for (Bundlable object : collection) {
-			if (object != null) {
-				Bundle bundle = new Bundle();
-				bundle.put(CLASS_NAME, object.getClass().getName());
-				object.storeInBundle(bundle);
-				array.put(bundle.data);
-			}
+			Bundle bundle = new Bundle();
+			bundle.put( CLASS_NAME, object.getClass().getName() );
+			object.storeInBundle( bundle );
+			array.put( bundle.data );
 		}
 		try {
 			data.put( key, array );
@@ -356,49 +296,45 @@ public class Bundle {
 			
 		}
 	}
-
-	//useful to turn this off for save data debugging.
-	private static final boolean compressByDefault = true;
-
-	private static final int GZIP_BUFFER = 1024*4; //4 kb
 	
-	public static Bundle read( InputStream stream ) throws IOException {
-
+	public static Bundle read( InputStream stream ) {
+		
 		try {
-			BufferedReader reader;
-
-			//determines if we're reading a regular, or compressed file
-			PushbackInputStream pb = new PushbackInputStream( stream, 2 );
-			byte[] header = new byte[2];
-			pb.unread(header, 0, pb.read(header));
-			//GZIP header is 0x1f8b
-			if( header[ 0 ] == (byte) 0x1f && header[ 1 ] == (byte) 0x8b )
-				reader = new BufferedReader( new InputStreamReader( new GZIPInputStream( pb, GZIP_BUFFER ) ) );
-			else
-				reader = new BufferedReader( new InputStreamReader( pb ) );
-
-			JSONObject json = (JSONObject)new JSONTokener( reader.readLine() ).nextValue();
+			BufferedReader reader = new BufferedReader( new InputStreamReader( stream ) );
+			
+			StringBuilder all = new StringBuilder();
+			String line = reader.readLine();
+			while (line != null) {
+				all.append( line );
+				line = reader.readLine();
+			}
+			
+			JSONObject json = (JSONObject)new JSONTokener( all.toString() ).nextValue();
 			reader.close();
-
+			
 			return new Bundle( json );
 		} catch (Exception e) {
-			throw new IOException();
+			return null;
 		}
 	}
-
-	public static boolean write( Bundle bundle, OutputStream stream ){
-		return write(bundle, stream, compressByDefault);
-	}
-
-	public static boolean write( Bundle bundle, OutputStream stream, boolean compressed ) {
+	
+	public static Bundle read( byte[] bytes ) {
 		try {
-			BufferedWriter writer;
-			if (compressed) writer = new BufferedWriter( new OutputStreamWriter( new GZIPOutputStream(stream, GZIP_BUFFER ) ) );
-			else writer = new BufferedWriter( new OutputStreamWriter( stream ) );
-
+			
+			JSONObject json = (JSONObject)new JSONTokener( new String( bytes ) ).nextValue();
+			return new Bundle( json );
+			
+		} catch (JSONException e) {
+			return null;
+		}
+	}
+	
+	public static boolean write( Bundle bundle, OutputStream stream ) {
+		try {
+			BufferedWriter writer = new BufferedWriter( new OutputStreamWriter( stream ) );	
 			writer.write( bundle.data.toString() );
 			writer.close();
-
+			
 			return true;
 		} catch (IOException e) {
 			return false;

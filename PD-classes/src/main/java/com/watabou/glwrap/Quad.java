@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,7 +17,6 @@
 
 package com.watabou.glwrap;
 
-import java.nio.Buffer;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.FloatBuffer;
@@ -78,14 +73,14 @@ public class Quad {
 			}
 			
 			indices.put( values );
-			((Buffer)indices).position( 0 );
+			indices.position( 0 );
 		}
 		
 		return indices;
 	}
 	
-	public static void fill( float[] v,
-		float x1, float x2, float y1, float y2,
+	public static void fill( float[] v, 
+		float x1, float x2, float y1, float y2, 
 		float u1, float u2, float v1, float v2 ) {
 		
 		v[0] = x1;

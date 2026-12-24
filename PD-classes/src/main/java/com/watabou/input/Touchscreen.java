@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -65,7 +61,7 @@ public class Touchscreen {
 				
 			case MotionEvent.ACTION_MOVE:
 				int count = e.getPointerCount();
-				for (int j=0; j < count; j++) {
+				for (int j=0; j < count; j++) {		
 					pointers.get( e.getPointerId( j ) ).update( e, j );
 				}
 				event.dispatch( null );

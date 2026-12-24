@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -37,7 +33,7 @@ public class TextureCache {
 
 	public static Context context;
 	
-	private static HashMap<Object,SmartTexture> all = new HashMap<>();
+	private static HashMap<Object,SmartTexture> all = new HashMap<Object, SmartTexture>();
 	
 	// No dithering, no scaling, 32 bits per pixel
 	private static BitmapFactory.Options bitmapOptions = new BitmapFactory.Options();
@@ -124,7 +120,7 @@ public class TextureCache {
 	public static void reload() {
 		for (SmartTexture tx:all.values()) {
 			tx.reload();
-		}
+		}		
 	}
 	
 	public static Bitmap getBitmap( Object src ) {
@@ -132,12 +128,12 @@ public class TextureCache {
 		try {
 			if (src instanceof Integer){
 				
-				return BitmapFactory.decodeResource(
+				return BitmapFactory.decodeResource( 
 					context.getResources(), (Integer)src, bitmapOptions );
 				
 			} else if (src instanceof String) {
 				
-				return BitmapFactory.decodeStream(
+				return BitmapFactory.decodeStream( 
 					context.getAssets().open( (String)src ), null, bitmapOptions );
 				
 			} else if (src instanceof Bitmap) {

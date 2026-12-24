@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -50,7 +46,7 @@ import android.view.SurfaceHolder;
 import android.view.View;
 
 public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTouchListener {
-	
+
 	public static Game instance;
 	
 	// Actual size of the screen
@@ -61,7 +57,6 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 	public static float density = 1;
 	
 	public static String version;
-	public static int versionCode;
 	
 	// Current scene
 	protected Scene scene;
@@ -69,19 +64,16 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 	protected Scene requestedScene;
 	// true if scene switch is requested
 	protected boolean requestedReset = true;
-	// callback to perform logic during scene change
-	protected SceneChangeCallback onChange;
 	// New scene class
 	protected Class<? extends Scene> sceneClass;
 	
 	// Current time in milliseconds
 	protected long now;
-	// Milliseconds passed since previous update
+	// Milliseconds passed since previous update 
 	protected long step;
 	
 	public static float timeScale = 1f;
 	public static float elapsed = 0f;
-	public static float timeTotal = 0f;
 	
 	protected GLSurfaceView view;
 	protected SurfaceHolder holder;
@@ -112,17 +104,12 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 		} catch (NameNotFoundException e) {
 			version = "???";
 		}
-		try {
-			versionCode = getPackageManager().getPackageInfo( getPackageName(), 0 ).versionCode;
-		} catch (NameNotFoundException e) {
-			versionCode = 0;
-		}
 		
 		setVolumeControlStream( AudioManager.STREAM_MUSIC );
 		
 		view = new GLSurfaceView( this );
 		view.setEGLContextClientVersion( 2 );
-		view.setEGLConfigChooser( 5, 6, 5, 0, 0, 0 );
+		view.setEGLConfigChooser( false );
 		view.setRenderer( this );
 		view.setOnTouchListener( this );
 		setContentView( view );
@@ -162,7 +149,7 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 		Music.INSTANCE.mute();
 		Sample.INSTANCE.reset();
 	}
-	
+
 	@SuppressLint({ "Recycle", "ClickableViewAccessibility" })
 	@Override
 	public boolean onTouch( View view, MotionEvent event ) {
@@ -175,8 +162,9 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 	@Override
 	public boolean onKeyDown( int keyCode, KeyEvent event ) {
 		
-		if (keyCode != Keys.BACK &&
-				keyCode != Keys.MENU) {
+		if (keyCode == Keys.VOLUME_DOWN || 
+			keyCode == Keys.VOLUME_UP) {
+			
 			return false;
 		}
 		
@@ -189,8 +177,9 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 	@Override
 	public boolean onKeyUp( int keyCode, KeyEvent event ) {
 		
-		if (keyCode != Keys.BACK &&
-				keyCode != Keys.MENU) {
+		if (keyCode == Keys.VOLUME_DOWN || 
+			keyCode == Keys.VOLUME_UP) {
+			
 			return false;
 		}
 		
@@ -213,27 +202,23 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 		now = rightNow;
 		
 		step();
-		
+
 		NoosaScript.get().resetCamera();
 		GLES20.glScissor( 0, 0, width, height );
 		GLES20.glClear( GLES20.GL_COLOR_BUFFER_BIT );
 		draw();
 	}
-	
+
 	@Override
 	public void onSurfaceChanged( GL10 gl, int width, int height ) {
 		
-		GLES20.glViewport(0, 0, width, height);
+		GLES20.glViewport( 0, 0, width, height );
 		
-		if (height != Game.height || width != Game.width) {
-			
-			Game.width = width;
-			Game.height = height;
-			
-			resetScene();
-		}
+		Game.width = width;
+		Game.height = height;
+
 	}
-	
+
 	@Override
 	public void onSurfaceCreated( GL10 gl, EGLConfig config ) {
 		GLES20.glEnable( GL10.GL_BLEND );
@@ -244,7 +229,6 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 		GLES20.glEnable( GL10.GL_SCISSOR_TEST );
 		
 		TextureCache.reload();
-		RenderedText.reloadCache();
 	}
 	
 	protected void destroyGame() {
@@ -253,21 +237,16 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 			scene = null;
 		}
 		
-		//instance = null;
+		instance = null;
 	}
 	
 	public static void resetScene() {
 		switchScene( instance.sceneClass );
 	}
 	
-	public static void switchScene(Class<? extends Scene> c) {
-		switchScene(c, null);
-	}
-	
-	public static void switchScene(Class<? extends Scene> c, SceneChangeCallback callback) {
+	public static void switchScene( Class<? extends Scene> c ) {
 		instance.sceneClass = c;
 		instance.requestedReset = true;
-		instance.onChange = callback;
 	}
 	
 	public static Scene scene() {
@@ -278,15 +257,12 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 		
 		if (requestedReset) {
 			requestedReset = false;
-			
 			try {
 				requestedScene = sceneClass.newInstance();
 				switchScene();
-			} catch (InstantiationException | IllegalAccessException e) {
+			} catch (Exception e) {
 				e.printStackTrace();
 			}
-			
-			
 		}
 		
 		update();
@@ -297,26 +273,21 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 	}
 	
 	protected void switchScene() {
-		
+
 		Camera.reset();
 		
 		if (scene != null) {
 			scene.destroy();
 		}
 		scene = requestedScene;
-		if (onChange != null) onChange.beforeCreate();
 		scene.create();
-		if (onChange != null) onChange.afterCreate();
-		onChange = null;
 		
 		Game.elapsed = 0f;
 		Game.timeScale = 1f;
-		Game.timeTotal = 0f;
 	}
 	
 	protected void update() {
 		Game.elapsed = Game.timeScale * step * 0.001f;
-		Game.timeTotal += Game.elapsed;
 		
 		synchronized (motionEvents) {
 			Touchscreen.processTouchEvents( motionEvents );
@@ -327,16 +298,11 @@ public class Game extends Activity implements GLSurfaceView.Renderer, View.OnTou
 			keysEvents.clear();
 		}
 		
-		scene.update();
+		scene.update();		
 		Camera.updateAll();
 	}
 	
 	public static void vibrate( int milliseconds ) {
 		((Vibrator)instance.getSystemService( VIBRATOR_SERVICE )).vibrate( milliseconds );
-	}
-	
-	public interface SceneChangeCallback{
-		void beforeCreate();
-		void afterCreate();
 	}
 }

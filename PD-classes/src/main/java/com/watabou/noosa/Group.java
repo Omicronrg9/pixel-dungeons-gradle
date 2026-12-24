@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -21,19 +17,15 @@
 
 package com.watabou.noosa;
 
-import com.watabou.noosa.particles.Emitter;
-
 import java.util.ArrayList;
 
 public class Group extends Gizmo {
 
 	protected ArrayList<Gizmo> members;
 	
-	// Accessing it is a little faster,
-	// than calling members.getSize()
+	// Accessing it is a little faster, 
+	// than calling memebers.getSize()
 	public int length;
-
-	public static boolean freezeEmitters = false;
 	
 	public Group() {
 		members = new ArrayList<Gizmo>();
@@ -42,7 +34,6 @@ public class Group extends Gizmo {
 	
 	@Override
 	public void destroy() {
-		super.destroy();
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
 			if (g != null) {
@@ -59,10 +50,7 @@ public class Group extends Gizmo {
 	public void update() {
 		for (int i=0; i < length; i++) {
 			Gizmo g = members.get( i );
-			if (g != null && g.exists && g.active
-					//functionality for the freezing of emitters(particle effects), effects are given a second
-					//from load to get started so they aren't frozen before anything is generated.
-					&& !(freezeEmitters && Game.timeTotal > 1f && g instanceof Emitter)) {
+			if (g != null && g.exists && g.active) {
 				g.update();
 			}
 		}
@@ -121,36 +109,6 @@ public class Group extends Gizmo {
 		return g;
 	}
 	
-	public Gizmo addToFront( Gizmo g){
-
-		if (g.parent == this) {
-			return g;
-		}
-
-		if (g.parent != null) {
-			g.parent.remove( g );
-		}
-
-		// Trying to find an empty space for a new member
-		// starts from the front and never goes over a none-null element
-		for (int i=length-1; i >= 0; i--) {
-			if (members.get( i ) == null) {
-				if (i == 0 || members.get(i - 1) != null) {
-					members.set(i, g);
-					g.parent = this;
-					return g;
-				}
-			} else {
-				break;
-			}
-		}
-
-		members.add( g );
-		g.parent = this;
-		length++;
-		return g;
-	}
-	
 	public Gizmo addToBack( Gizmo g ) {
 		
 		if (g.parent == this) {
@@ -200,7 +158,6 @@ public class Group extends Gizmo {
 	// Fast removal - replacing with null
 	public Gizmo erase( Gizmo g ) {
 		int index = members.indexOf( g );
-
 		if (index != -1) {
 			members.set( index, null );
 			g.parent = null;

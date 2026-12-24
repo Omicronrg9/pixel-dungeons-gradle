@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -92,8 +88,8 @@ public class BitmapText extends Visual {
 		script.camera( camera() );
 		
 		script.uModel.valueM4( matrix );
-		script.lighting(
-			rm, gm, bm, am,
+		script.lighting( 
+			rm, gm, bm, am, 
 			ra, ga, ba, aa );
 		script.drawQuadSet( quads, realLength );
 		
@@ -211,14 +207,19 @@ public class BitmapText extends Visual {
 	}
 	
 	public static class Font extends TextureFilm {
-
-		public static final String LATIN_FULL =
+		
+		public static final String LATIN_UPPER = 
+			" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+		
+		public static final String LATIN_FULL = 
 			" !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~\u007F";
 		
 		public SmartTexture texture;
 		
 		public float tracking = 0;
 		public float baseLine;
+		
+		public boolean autoUppercase = false;
 		
 		public float lineHeight;
 		
@@ -236,6 +237,8 @@ public class BitmapText extends Visual {
 			super( tx );
 			
 			texture = tx;
+			
+			autoUppercase = chars.equals( LATIN_UPPER );
 			
 			int length = chars.length();
 			
@@ -258,16 +261,16 @@ public class BitmapText extends Visual {
 			
 			lineHeight = baseLine = height;
 		}
-
+		
 		protected void splitBy( Bitmap bitmap, int height, int color, String chars ) {
-
+			
+			autoUppercase = chars.equals( LATIN_UPPER );
 			int length = chars.length();
 			
 			int width = bitmap.getWidth();
 			float vHeight = (float)height / bitmap.getHeight();
 			
 			int pos;
-			int line = 0;
 			
 		spaceMeasuring:
 			for (pos=0; pos <  width; pos++) {
@@ -277,9 +280,7 @@ public class BitmapText extends Visual {
 					}
 				}
 			}
-			add( ' ', new RectF( 0, 0, (float)pos / width, vHeight-0.01f ) );
-
-			int separator = pos;
+			add( ' ', new RectF( 0, 0, (float)pos / width, vHeight ) );
 			
 			for (int i=0; i < length; i++) {
 				
@@ -287,34 +288,16 @@ public class BitmapText extends Visual {
 				if (ch == ' ') {
 					continue;
 				} else {
-
+					
 					boolean found;
-
-					do{
-						if (separator >= width) {
-							line += height;
-							separator = 0;
-						}
-						found = false;
-						for (int j=line; j < line + height; j++) {
-							if (bitmap.getPixel( separator, j ) != color) {
-								found = true;
-								break;
-							}
-						}
-						if (!found) separator++;
-					} while (!found);
-					int start = separator;
+					int separator = pos;
 					
 					do {
 						if (++separator >= width) {
-							line += height;
-							separator = start = 0;
-							if (line + height >= bitmap.getHeight())
-								break;
+							break;
 						}
 						found = true;
-						for (int j=line; j < line + height; j++) {
+						for (int j=0; j < height; j++) {
 							if (bitmap.getPixel( separator, j ) != color) {
 								found = false;
 								break;
@@ -322,8 +305,8 @@ public class BitmapText extends Visual {
 						}
 					} while (!found);
 					
-					add( ch, new RectF( (float)start / width, (float)line / bitmap.getHeight(), (float)separator / width, (float)line / bitmap.getHeight() + vHeight) );
-					separator++;
+					add( ch, new RectF( (float)pos / width, 0, (float)separator / width, vHeight ) );
+					pos = separator + 1;
 				}
 			}
 			
@@ -343,11 +326,7 @@ public class BitmapText extends Visual {
 		}
 		
 		public RectF get( char ch ) {
-			if (frames.containsKey( ch )){
-				return super.get( ch );
-			} else {
-				return super.get( '?' );
-			}
+			return super.get( autoUppercase ? Character.toUpperCase( ch ) : ch );
 		}
 	}
 }

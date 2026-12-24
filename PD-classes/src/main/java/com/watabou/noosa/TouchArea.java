@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -31,9 +27,6 @@ public class TouchArea extends Visual implements Signal.Listener<Touchscreen.Tou
 	public Visual target;
 	
 	protected Touchscreen.Touch touch = null;
-
-	//if true, this TouchArea will always block input, even when it is inactive
-	public boolean blockWhenInactive = false;
 	
 	public TouchArea( Visual target ) {
 		super( 0, 0, 0, 0 );
@@ -53,18 +46,17 @@ public class TouchArea extends Visual implements Signal.Listener<Touchscreen.Tou
 
 	@Override
 	public void onSignal( Touch touch ) {
-
-		boolean hit = touch != null && target.overlapsScreenPoint( (int)touch.current.x, (int)touch.current.y );
 		
 		if (!isActive()) {
-			if (hit && blockWhenInactive) Touchscreen.event.cancel();
 			return;
 		}
 		
+		boolean hit = touch != null && target.overlapsScreenPoint( (int)touch.start.x, (int)touch.start.y );
+		
 		if (hit) {
 
-			if (touch.down || touch == this.touch) Touchscreen.event.cancel();
-
+			Touchscreen.event.cancel();
+			
 			if (touch.down) {
 				
 				if (this.touch == null) {
@@ -89,7 +81,7 @@ public class TouchArea extends Visual implements Signal.Listener<Touchscreen.Tou
 				onDrag( this.touch );
 			}
 			
-			else if (this.touch != null && !touch.down) {
+			else if (this.touch != null && touch != null && !touch.down) {
 				onTouchUp( touch );
 				this.touch = null;
 			}

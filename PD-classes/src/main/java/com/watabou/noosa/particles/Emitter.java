@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -36,12 +32,11 @@ public class Emitter extends Group {
 	protected boolean lightMode = false;
 	
 	public float x;
-	public float y;
+	public float y;	
 	public float width;
 	public float height;
 	
 	protected Visual target;
-	public boolean fillTarget = true;
 	
 	protected float interval;
 	protected int quantity;
@@ -71,14 +66,9 @@ public class Emitter extends Group {
 		
 		target = null;
 	}
-
+	
 	public void pos( Visual target ) {
-		this.target = target;
-	}
-
-	public void pos( Visual target, float x, float y, float width, float height ) {
-		pos(x, y, width, height);
-		pos(target);
+		this.target = target; 
 	}
 	
 	public void burst( Factory factory, int quantity ) {
@@ -125,25 +115,17 @@ public class Emitter extends Group {
 	
 	protected void emit( int index ) {
 		if (target == null) {
-			factory.emit(
+			factory.emit( 
 				this,
 				index,
 				x + Random.Float( width ),
 				y + Random.Float( height ) );
 		} else {
-			if (fillTarget) {
-				factory.emit(
-						this,
-						index,
-						target.x + Random.Float( target.width ),
-						target.y + Random.Float( target.height ) );
-			} else {
-				factory.emit(
-						this,
-						index,
-						target.x + x + Random.Float( width ),
-						target.y + y + Random.Float( height ) );
-			}
+			factory.emit( 
+				this,
+				index,
+				target.x + Random.Float( target.width ),
+				target.y + Random.Float( target.height ) );
 		}
 	}
 	

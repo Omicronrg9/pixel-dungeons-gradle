@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -159,7 +155,7 @@ public class Visual extends Gizmo {
 	}
 	
 	public void lightness( float value ) {
-		if (value < 0.5f) {
+		if (value < 0.5f) {	
 			rm = gm = bm = value * 2f;
 			ra = ga = ba = 0;
 		} else {
@@ -184,11 +180,6 @@ public class Visual extends Gizmo {
 		ra = ((color >> 16) & 0xFF) / 255f * strength;
 		ga = ((color >> 8) & 0xFF) / 255f * strength;
 		ba = (color & 0xFF) / 255f * strength;
-	}
-
-	//color must include an alpha component (e.g. 0x80FF0000 for red at 0.5 strength)
-	public void tint( int color ) {
-		tint( color & 0xFFFFFF, ((color >> 24) & 0xFF) / (float)0xFF);
 	}
 	
 	public void color( float r, float g, float b ) {
@@ -224,19 +215,17 @@ public class Visual extends Gizmo {
 	
 	public boolean overlapsScreenPoint( int x, int y ) {
 		Camera c = camera();
-
-		if (c == null) return false;
-
-		PointF p = c.screenToCamera( x, y );
-		return overlapsPoint( p.x, p.y );
+		if (c != null) {
+			PointF p = c.screenToCamera( x, y );
+			return overlapsPoint( p.x, p.y );
+		} else {
+			return false;
+		}
 	}
 	
 	// true if its bounding box intersects its camera's bounds
 	public boolean isVisible() {
 		Camera c = camera();
-
-		if (c == null) return false;
-
 		float cx = c.scroll.x;
 		float cy = c.scroll.y;
 		float w = width();

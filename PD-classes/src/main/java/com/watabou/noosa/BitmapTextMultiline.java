@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -39,11 +35,11 @@ public class BitmapTextMultiline extends BitmapText {
 	protected float spaceSize;
 
 	public int nLines = 0;
-
+	
 	public boolean[] mask;
 	
 	public BitmapTextMultiline( Font font ) {
-		this( "", font );
+		this( "", font ); 
 	}
 	
 	public BitmapTextMultiline( String text, Font font ) {
@@ -73,7 +69,7 @@ public class BitmapTextMultiline extends BitmapText {
 		int pos = 0;
 		
 		for (int i=0; i < paragraphs.length; i++) {
-
+			
 			String[] words = WORD.split( paragraphs[i] );
 			
 			for (int j=0; j < words.length; j++) {
@@ -86,7 +82,7 @@ public class BitmapTextMultiline extends BitmapText {
 				}
 				
 				
-				getWordMetrics( word, metrics );
+				getWordMetrics( word, metrics );	
 				writer.addSymbol( metrics.x, metrics.y );
 				
 				int length = word.length();
@@ -139,7 +135,7 @@ public class BitmapTextMultiline extends BitmapText {
 		}
 
 		nLines = writer.nLines();
-
+		
 		dirty = false;
 	}
 	
@@ -150,7 +146,7 @@ public class BitmapTextMultiline extends BitmapText {
 		
 		int length = word.length();
 		for (int i=0; i < length; i++) {
-
+			
 			RectF rect = font.get( word.charAt( i ) );
 			w += font.width( rect ) + (w > 0 ? font.tracking : 0);
 			h = Math.max( h, font.height( rect ) );
@@ -181,7 +177,7 @@ public class BitmapTextMultiline extends BitmapText {
 				if (word.length() == 0) {
 					continue;
 				}
-
+				
 				getWordMetrics( word, metrics );
 				writer.addSymbol( metrics.x, metrics.y );
 			}
@@ -206,7 +202,7 @@ public class BitmapTextMultiline extends BitmapText {
 		public float height = 0;
 
 		public int nLines = 0;
-
+		
 		public float lineWidth = 0;
 		public float lineHeight = 0;
 
@@ -283,8 +279,8 @@ public class BitmapTextMultiline extends BitmapText {
 		
 		public ArrayList<BitmapText> split() {
 			
-			lines = new ArrayList<>();
-
+			lines = new ArrayList<BitmapText>();
+					 
 			curLine = new StringBuilder();
 			curLineWidth = 0;
 			
@@ -301,17 +297,17 @@ public class BitmapTextMultiline extends BitmapText {
 						continue;
 					}
 					
-					getWordMetrics( word, metrics );
+					getWordMetrics( word, metrics );	
 
 					if (curLineWidth > 0 && curLineWidth + font.tracking + metrics.x > maxWidth / scale.x) {
-						newLine( word, metrics.x );
-					} else {
-						append( word,  metrics.x );
+						newLine( word, metrics.x );				
+					} else {				
+						append( word,  metrics.x );			
 					}
 					
-					if (curLineWidth > 0 && curLineWidth + font.tracking + spaceSize > maxWidth / scale.x) {
-						newLine( "", 0 );
-					} else {
+					if (curLineWidth > 0 && curLineWidth + font.tracking + spaceSize > maxWidth / scale.x) {						
+						newLine( "", 0 );				
+					} else {		
 						append( " ", spaceSize );
 					}
 				}

@@ -1,9 +1,5 @@
 /*
- * Pixel Dungeon
- * Copyright (C) 2012-2015  Oleg Dolya
- *
- * Shattered Pixel Dungeon
- * Copyright (C) 2014-2016 Evan Debenham
+ * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -42,14 +38,14 @@ public class SmartTexture extends Texture {
 	public Atlas atlas;
 	
 	public SmartTexture( Bitmap bitmap ) {
-		this( bitmap, NEAREST, CLAMP, false );
+		this( bitmap, NEAREST, CLAMP );
 	}
 
-	public SmartTexture( Bitmap bitmap, int filtering, int wrapping, boolean premultiplied ) {
+	public SmartTexture( Bitmap bitmap, int filtering, int wrapping ) {
 		
 		super();
 		
-		bitmap( bitmap, premultiplied );
+		bitmap( bitmap );
 		filter( filtering, filtering );
 		wrap( wrapping, wrapping );
 		
@@ -83,7 +79,7 @@ public class SmartTexture extends Texture {
 	}
 	
 	public void reload() {
-		id = new SmartTexture( bitmap, NEAREST, CLAMP, premultiplied ).id;
+		id = new SmartTexture( bitmap ).id;
 		filter( fModeMin, fModeMax );
 		wrap( wModeH, wModeV );
 	}
