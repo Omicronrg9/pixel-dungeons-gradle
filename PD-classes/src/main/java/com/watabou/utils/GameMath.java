@@ -1,4 +1,5 @@
 /*
+ * Pixel Dungeon
  * Copyright (C) 2012-2015 Oleg Dolya
  *
  * This program is free software: you can redistribute it and/or modify
@@ -14,29 +15,54 @@
  * You should have received a copy of the GNU General Public License
  * along with this program.  If not, see <http://www.gnu.org/licenses/>
  */
-
 package com.watabou.utils;
-
-import com.watabou.noosa.Game;
 
 public class GameMath {
 	
-	public static float speed( float speed, float acc ) {
-		
-		if (acc != 0) {
-			speed += acc * Game.elapsed;
-		}
-		
-		return speed;
+	/**
+	 * Clamps a value between a minimum and maximum
+	 */
+	public static int gate(int min, int value, int max) {
+		return Math.max(min, Math.min(max, value));
 	}
 	
-	public static float gate( float min, float value, float max ) {
-		if (value < min) {
-			return min;
-		} else if (value > max) {
-			return max;
-		} else {
-			return value;
-		}
+	/**
+	 * Clamps a float value between a minimum and maximum
+	 */
+	public static float gate(float min, float value, float max) {
+		return Math.max(min, Math.min(max, value));
+	}
+	
+	/**
+	 * Linear interpolation between two values
+	 */
+	public static float lerp(float start, float end, float t) {
+		return start + t * (end - start);
+	}
+	
+	/**
+	 * Smoothstep interpolation
+	 */
+	public static float smoothstep(float edge0, float edge1, float x) {
+		float t = gate(0.0f, (x - edge0) / (edge1 - edge0), 1.0f);
+		return t * t * (3.0f - 2.0f * t);
+	}
+	
+	/**
+	 * Distance between two points
+	 */
+	public static float distance(float x1, float y1, float x2, float y2) {
+		float dx = x2 - x1;
+		float dy = y2 - y1;
+		return (float)Math.sqrt(dx * dx + dy * dy);
+	}
+	
+	/**
+	 * Square of distance (faster when you don't need exact distance)
+	 */
+	public static float distanceSquared(float x1, float y1, float x2, float y2) {
+		float dx = x2 - x1;
+		float dy = y2 - y1;
+		return dx * dx + dy * dy;
 	}
 }

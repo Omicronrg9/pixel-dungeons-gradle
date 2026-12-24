@@ -26,15 +26,15 @@ import com.watabou.utils.Random;
 public class Gnoll extends Mob {
 	
 	{
-		name = "gnoll scout";
+		name = "Sabertooth gnoll";
 		spriteClass = GnollSprite.class;
-		
-		HP = HT = 12;
-		defenseSkill = 4;
-		
+
+		HP = HT = 14;
+		defenseSkill = 5;
+
 		EXP = 2;
 		maxLvl = 8;
-		
+
 		loot = Gold.class;
 		lootChance = 0.5f;
 	}
@@ -63,7 +63,8 @@ public class Gnoll extends Mob {
 	@Override
 	public String description() {
 		return
-			"Gnolls are hyena-like humanoids. They dwell in sewers and dungeons, venturing up to raid the surface from time to time. " +
-			"Gnoll scouts are regular members of their pack, they are not as strong as brutes and not as intelligent as shamans.";
+			"The Sabertooth gnolls are savage hyena-like humanoids that have claimed the depths of Blackburrow as their lair. " +
+			"Organized into brutal clans, these gnolls raid the settlements of Qeynos and Antonica, taking slaves and plunder. " +
+			"They worship dark powers and are constantly at war with the neighboring kobolds of Stormhold.";
 	}
 }
