@@ -5,7 +5,7 @@
 package com.watabou.pixeldungeon.actors.abilities;
 
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Blessed;
+import com.watabou.pixeldungeon.actors.buffs.DivineBlessing;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.pixeldungeon.utils.GLog;
@@ -23,7 +23,7 @@ public class MysticWard extends Ability {
 		manaCost = 45;
 		staminaCost = 0;
 		cooldown = 20f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override
@@ -37,7 +37,7 @@ public class MysticWard extends Ability {
 
 		// Apply protective buff
 		float duration = 25f + hero.mysticism;
-		Buff.affect(hero, Blessed.class, duration);
+		Buff.affect(hero, DivineBlessing.class, duration);
 
 		// TODO: Create actual Ward buff that absorbs damage
 

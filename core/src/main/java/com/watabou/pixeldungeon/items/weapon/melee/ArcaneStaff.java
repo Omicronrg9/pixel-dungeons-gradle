@@ -14,20 +14,21 @@ import com.watabou.utils.Random;
 
 public class ArcaneStaff extends MeleeWeapon {
 
+	public ArcaneStaff() {
+		super( 1, 1f, 1f );
+	}
+	
 	{
 		name = "arcane staff";
 		image = ItemSpriteSheet.WAND_MAGIC_MISSILE;
 		
-		tier = 1;
 		STR = 8;
-		MIN = 2;
-		MAX = 8;
 		
 		unique = true;
 	}
 	
 	@Override
-	public int proc( Char attacker, Char defender, int damage ) {
+	public void proc( Char attacker, Char defender, int damage ) {
 		
 		if (attacker instanceof Hero) {
 			Hero hero = (Hero)attacker;
@@ -41,8 +42,6 @@ public class ArcaneStaff extends MeleeWeapon {
 				}
 			}
 		}
-		
-		return damage;
 	}
 	
 	@Override

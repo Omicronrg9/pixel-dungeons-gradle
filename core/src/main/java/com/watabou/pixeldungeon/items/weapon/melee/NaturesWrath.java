@@ -14,7 +14,7 @@ public class NaturesWrath extends MeleeWeapon {
 
 	{
 		name = "Nature's Wrath";
-		image = ItemSpriteSheet.STAFF;
+		image = ItemSpriteSheet.QUARTERSTAFF;
 	}
 
 	public NaturesWrath() {

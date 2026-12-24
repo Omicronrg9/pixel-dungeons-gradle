@@ -24,6 +24,12 @@ public class Regeneration extends Buff {
 	
 	private static final float REGENERATION_DELAY = 10;
 	
+	private int boostLevel = 0;
+	
+	public void boost( int amount ) {
+		boostLevel += amount;
+	}
+	
 	@Override
 	public boolean act() {
 		if (target.isAlive()) {
@@ -32,7 +38,7 @@ public class Regeneration extends Buff {
 				target.HP += 1;
 			}
 			
-			int bonus = 0;
+			int bonus = boostLevel;
 			for (Buff buff : target.buffs( RingOfMending.Rejuvenation.class )) {
 				bonus += ((RingOfMending.Rejuvenation)buff).level;
 			}

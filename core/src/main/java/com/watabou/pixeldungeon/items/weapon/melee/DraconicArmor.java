@@ -13,14 +13,15 @@ import com.watabou.utils.Random;
 
 public class DraconicArmor extends Armor {
 
+	public DraconicArmor() {
+		super( 1 );
+	}
+	
 	{
 		name = "draconic armor";
 		image = ItemSpriteSheet.ARMOR_SCALE;
 		
 		STR = 8;
-		DR = 2;
-		
-		tier = 1;
 	}
 	
 	@Override

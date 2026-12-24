@@ -18,7 +18,7 @@ public class StaffOfEternalFlameQuest extends HeritageQuest {
 
 	{
 		name = "The Staff of Eternal Flame";
-		image = ItemSpriteSheet.SCROLL_HOLDER;
+		image = ItemSpriteSheet.HOLDER;
 	}
 
 	public StaffOfEternalFlameQuest() {
@@ -56,7 +56,7 @@ public class StaffOfEternalFlameQuest extends HeritageQuest {
 			GLog.p("Eternal flames dance at your command! You have obtained the Staff of Eternal Flame!");
 			Badges.validateItemLevelAquired(staff);
 		} else {
-			hero.belongings.drop(staff, hero.pos);
+			com.watabou.pixeldungeon.Dungeon.level.drop(staff, hero.pos).sprite.drop();
 		}
 	}
 

@@ -8,7 +8,7 @@ import com.watabou.pixeldungeon.Badges;
 import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Chill;
+import com.watabou.pixeldungeon.actors.buffs.Slow;
 import com.watabou.pixeldungeon.actors.buffs.Frost;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.potions.PotionOfExperience;
@@ -60,7 +60,7 @@ public class LadyVox extends Mob {
 		if (Random.Int( 3 ) == 0) {
 			Buff.affect( enemy, Frost.class, Frost.duration( enemy ) * Random.Float( 1f, 2f ) );
 		} else if (Random.Int( 2 ) == 0) {
-			Buff.prolong( enemy, Chill.class, 3f );
+			Buff.prolong( enemy, Slow.class, 3f );
 		}
 
 		// Area of effect cold aura
@@ -69,7 +69,7 @@ public class LadyVox extends Mob {
 				int cell = pos + i;
 				Char ch = Char.findChar(cell);
 				if (ch != null && ch != this) {
-					Buff.prolong( ch, Chill.class, 2f );
+					Buff.prolong( ch, Slow.class, 2f );
 				}
 			}
 		}

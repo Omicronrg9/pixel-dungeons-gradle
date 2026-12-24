@@ -26,7 +26,7 @@ public class Rampage extends Ability {
 		manaCost = 0;
 		staminaCost = 45;
 		cooldown = 15f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

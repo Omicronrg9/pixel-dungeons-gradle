@@ -28,7 +28,7 @@ public class Tempest extends Ability {
 		manaCost = 70;
 		staminaCost = 0;
 		cooldown = 20f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

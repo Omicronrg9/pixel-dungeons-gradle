@@ -27,7 +27,7 @@ public class MindControl extends Ability {
 		manaCost = 70;
 		staminaCost = 0;
 		cooldown = 30f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

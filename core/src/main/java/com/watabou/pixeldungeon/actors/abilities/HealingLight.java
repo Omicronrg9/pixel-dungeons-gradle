@@ -23,7 +23,7 @@ public class HealingLight extends Ability {
 		manaCost = 20;
 		staminaCost = 0;
 		cooldown = 8f;
-		image = ItemSpriteSheet.POTION_HEALING;
+		image = ItemSpriteSheet.POTION_CRIMSON;
 	}
 	
 	@Override
@@ -55,7 +55,7 @@ public class HealingLight extends Ability {
 		}
 		
 		// Track action for class progression
-		hero.metrics.track("heal", 1);
+		hero.trackMetric("heal", 1);
 		
 		return true;
 	}

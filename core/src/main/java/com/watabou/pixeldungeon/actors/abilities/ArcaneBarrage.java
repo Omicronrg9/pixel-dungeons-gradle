@@ -26,7 +26,7 @@ public class ArcaneBarrage extends Ability {
 		manaCost = 45;
 		staminaCost = 0;
 		cooldown = 8f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

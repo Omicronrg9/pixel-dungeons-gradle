@@ -15,20 +15,21 @@ import com.watabou.utils.Random;
 
 public class BlessedMace extends MeleeWeapon {
 
+	public BlessedMace() {
+		super( 2, 1f, 1f );
+	}
+	
 	{
 		name = "blessed mace";
 		image = ItemSpriteSheet.MACE;
 		
-		tier = 2;
 		STR = 10;
-		MIN = 3;
-		MAX = 12;
 		
 		unique = true;
 	}
 	
 	@Override
-	public int proc( Char attacker, Char defender, int damage ) {
+	public void proc( Char attacker, Char defender, int damage ) {
 		
 		if (attacker instanceof Hero && defender instanceof Mob) {
 			
@@ -41,14 +42,12 @@ public class BlessedMace extends MeleeWeapon {
 				String defenderName = defender.getClass().getSimpleName().toLowerCase();
 				if (defenderName.contains("undead") || defenderName.contains("demon") || 
 				    defenderName.contains("wraith") || defenderName.contains("skeleton")) {
-					return damage + Random.Int( 6, 12 );
+					defender.damage( Random.Int( 6, 12 ), this );
 				} else {
-					return damage + Random.Int( 2, 6 );
+					defender.damage( Random.Int( 2, 6 ), this );
 				}
 			}
 		}
-		
-		return damage;
 	}
 	
 	@Override

@@ -17,6 +17,7 @@ import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.sprites.WraithSprite;
 import com.watabou.utils.Random;
+import java.util.HashSet;
 
 /**
  * Lord Trakanon - Legendary undead dragon raid boss
@@ -35,10 +36,19 @@ public class LordTrakanon extends Mob {
 		maxLvl = 25;
 
 		flying = true;
-		immunities.add(Poison.class);  // Immune to poison, is the master of it
 
 		loot = new ScrollOfUpgrade();
 		lootChance = 1f;
+	}
+	
+	private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+	static {
+		IMMUNITIES.add( Poison.class );
+	}
+	
+	@Override
+	public HashSet<Class<?>> immunities() {
+		return IMMUNITIES;
 	}
 
 	@Override

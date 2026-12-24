@@ -1,5 +1,9 @@
 /*
- * Copyright (C) 2012-2015 Oleg Dolya
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015  Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2016 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -17,6 +21,7 @@
 
 package com.watabou.noosa;
 
+import java.nio.Buffer;
 import java.nio.FloatBuffer;
 
 import android.graphics.RectF;
@@ -139,7 +144,7 @@ public class Image extends Visual {
 		
 		dirty = true;
 	}
-
+	
 	@Override
 	public void draw() {
 		
@@ -152,12 +157,12 @@ public class Image extends Visual {
 		script.camera( camera() );
 		
 		script.uModel.valueM4( matrix );
-		script.lighting( 
-			rm, gm, bm, am, 
+		script.lighting(
+			rm, gm, bm, am,
 			ra, ga, ba, aa );
 		
 		if (dirty) {
-			verticesBuffer.position( 0 );
+			((Buffer)verticesBuffer).position( 0 );
 			verticesBuffer.put( vertices );
 			dirty = false;
 		}

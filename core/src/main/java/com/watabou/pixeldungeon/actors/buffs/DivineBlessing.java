@@ -10,7 +10,7 @@ import com.watabou.pixeldungeon.ui.BuffIndicator;
  * Divine Blessing - Priest buff that enhances all stats temporarily
  * Granted by deity worship or priest abilities
  */
-public class DivineBlessing extends Buff {
+public class DivineBlessing extends FlavourBuff {
 
 	public static final float DURATION = 50f;
 

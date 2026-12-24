@@ -23,7 +23,7 @@ import com.watabou.pixeldungeon.ui.BuffIndicator;
 
 public class Paralysis extends FlavourBuff {
 
-	private static final float DURATION	= 10f;
+	public static final float DURATION	= 10f;
 	
 	@Override
 	public boolean attachTo( Char target ) {

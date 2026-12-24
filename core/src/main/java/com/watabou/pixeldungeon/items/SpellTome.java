@@ -14,7 +14,7 @@ public class SpellTome extends Item {
 
 	{
 		name = "spell tome";
-		image = ItemSpriteSheet.TOME;
+		image = ItemSpriteSheet.MASTERY;
 		
 		stackable = false;
 		unique = true;

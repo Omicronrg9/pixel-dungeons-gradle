@@ -26,7 +26,7 @@ public class PetAttack extends Ability {
 		manaCost = 0;
 		staminaCost = 25;
 		cooldown = 8f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

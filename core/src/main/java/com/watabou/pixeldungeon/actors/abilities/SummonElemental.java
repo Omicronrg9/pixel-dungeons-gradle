@@ -25,7 +25,7 @@ public class SummonElemental extends Ability {
 		manaCost = 80;
 		staminaCost = 0;
 		cooldown = 60f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

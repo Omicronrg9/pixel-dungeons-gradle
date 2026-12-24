@@ -153,17 +153,17 @@ public class WndClass extends WndTabbed {
 			
 			String message = null;
 			switch (cl) {
-			case WARRIOR:
-				message = HeroSubClass.GLADIATOR.desc() + "\n\n" + HeroSubClass.BERSERKER.desc();
+			case FIGHTER:
+				message = HeroSubClass.GUARDIAN.desc() + "\n\n" + HeroSubClass.BERSERKER.desc();
 				break;
 			case MAGE:
-				message = HeroSubClass.BATTLEMAGE.desc() + "\n\n" + HeroSubClass.WARLOCK.desc();
+				message = HeroSubClass.WIZARD.desc() + "\n\n" + HeroSubClass.WARLOCK.desc();
 				break;
-			case ROGUE:
-				message = HeroSubClass.FREERUNNER.desc() + "\n\n" + HeroSubClass.ASSASSIN.desc();
+			case SCOUT:
+				message = HeroSubClass.SWASHBUCKLER.desc() + "\n\n" + HeroSubClass.ASSASSIN.desc();
 				break;
-			case HUNTRESS:
-				message = HeroSubClass.SNIPER.desc() + "\n\n" + HeroSubClass.WARDEN.desc();
+			case PRIEST:
+				message = HeroSubClass.RANGER.desc() + "\n\n" + HeroSubClass.WARDEN.desc();
 				break;
 			}
 

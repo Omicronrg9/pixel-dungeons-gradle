@@ -26,7 +26,7 @@ public class Backstab extends Ability {
 		manaCost = 0;
 		staminaCost = 35;
 		cooldown = 8f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

@@ -26,7 +26,7 @@ public class Fireball extends Ability {
 		manaCost = 50;
 		staminaCost = 0;
 		cooldown = 10f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

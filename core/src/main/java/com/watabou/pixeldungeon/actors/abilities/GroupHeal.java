@@ -25,7 +25,7 @@ public class GroupHeal extends Ability {
 		manaCost = 60;
 		staminaCost = 0;
 		cooldown = 15f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

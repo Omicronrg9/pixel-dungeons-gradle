@@ -5,7 +5,7 @@
 package com.watabou.pixeldungeon.actors.abilities;
 
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Bless;
+import com.watabou.pixeldungeon.actors.buffs.DivineBlessing;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.pixeldungeon.utils.GLog;
@@ -23,7 +23,7 @@ public class HeroicAnthem extends Ability {
 		manaCost = 40;
 		staminaCost = 0;
 		cooldown = 30f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override
@@ -37,7 +37,7 @@ public class HeroicAnthem extends Ability {
 
 		// Duration based on Presence stat
 		float duration = 20f + (hero.presence * 3);
-		Buff.prolong(hero, Bless.class, duration);
+		Buff.prolong(hero, DivineBlessing.class, duration);
 
 		GLog.p("You sing a heroic anthem, empowering yourself with courage and strength!");
 

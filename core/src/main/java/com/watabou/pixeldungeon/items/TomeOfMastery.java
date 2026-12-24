@@ -71,17 +71,17 @@ public class TomeOfMastery extends Item {
 			curUser = hero;
 			
 			switch (hero.heroClass) {
-			case WARRIOR:
-				read( hero, HeroSubClass.GLADIATOR, HeroSubClass.BERSERKER );
+			case FIGHTER:
+				read( hero, HeroSubClass.GUARDIAN, HeroSubClass.BERSERKER );
 				break;
 			case MAGE:
-				read( hero, HeroSubClass.BATTLEMAGE, HeroSubClass.WARLOCK );
+				read( hero, HeroSubClass.WIZARD, HeroSubClass.WARLOCK );
 				break;
-			case ROGUE:
-				read( hero, HeroSubClass.ASSASSIN, HeroSubClass.FREERUNNER );
+			case SCOUT:
+				read( hero, HeroSubClass.ASSASSIN, HeroSubClass.SWASHBUCKLER );
 				break;
-			case HUNTRESS:
-				read( hero, HeroSubClass.SNIPER, HeroSubClass.WARDEN );
+			case PRIEST:
+				read( hero, HeroSubClass.RANGER, HeroSubClass.WARDEN );
 				break;
 			}
 			

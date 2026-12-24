@@ -24,7 +24,7 @@ public class PerfectForm extends AAAbility {
 		manaCost = 100;
 		staminaCost = 100;
 		cooldown = 300f;  // 5 minute cooldown
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 
 		aaPointCost = 50;
 		requiredLevel = 20;

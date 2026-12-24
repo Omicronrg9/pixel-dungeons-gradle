@@ -1,5 +1,9 @@
 /*
- * Copyright (C) 2012-2015 Oleg Dolya
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015  Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2016 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -27,8 +31,6 @@ public class Keys {
 	
 	public static final int BACK		= KeyEvent.KEYCODE_BACK;
 	public static final int MENU		= KeyEvent.KEYCODE_MENU;
-	public static final int VOLUME_UP	= KeyEvent.KEYCODE_VOLUME_UP;
-	public static final int VOLUME_DOWN	= KeyEvent.KEYCODE_VOLUME_DOWN;
 
 	public static Signal<Key> event = new Signal<Key>( true );
 	

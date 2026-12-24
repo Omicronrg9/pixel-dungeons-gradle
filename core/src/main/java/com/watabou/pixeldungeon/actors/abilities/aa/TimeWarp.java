@@ -23,7 +23,7 @@ public class TimeWarp extends AAAbility {
 		manaCost = 80;
 		staminaCost = 0;
 		cooldown = 120f;  // 2 minute cooldown
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 
 		aaPointCost = 25;
 		requiredLevel = 15;

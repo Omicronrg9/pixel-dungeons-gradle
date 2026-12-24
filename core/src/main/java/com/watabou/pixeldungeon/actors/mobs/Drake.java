@@ -27,6 +27,7 @@ import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.mechanics.Ballistica;
 import com.watabou.pixeldungeon.sprites.BatSprite; // Temporary sprite
 import com.watabou.utils.Random;
+import java.util.HashSet;
 
 public class Drake extends Mob {
 
@@ -44,8 +45,16 @@ public class Drake extends Mob {
 
 		loot = new ScrollOfRecharging();
 		lootChance = 0.15f;
-
-		immunities.add( Burning.class );
+	}
+	
+	private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+	static {
+		IMMUNITIES.add( Burning.class );
+	}
+	
+	@Override
+	public HashSet<Class<?>> immunities() {
+		return IMMUNITIES;
 	}
 
 	@Override

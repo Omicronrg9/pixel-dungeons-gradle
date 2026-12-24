@@ -46,7 +46,7 @@ abstract public class MissileWeapon extends Weapon {
 	@Override
 	public ArrayList<String> actions( Hero hero ) {
 		ArrayList<String> actions = super.actions( hero );
-		if (hero.heroClass != HeroClass.HUNTRESS && hero.heroClass != HeroClass.ROGUE) {
+		if (hero.heroClass != HeroClass.PRIEST && hero.heroClass != HeroClass.SCOUT) {
 			actions.remove( AC_EQUIP );
 			actions.remove( AC_UNEQUIP );
 		}

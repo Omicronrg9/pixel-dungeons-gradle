@@ -21,7 +21,7 @@ public class ReactiveHeal extends Ability {
 		manaCost = 40;
 		staminaCost = 0;
 		cooldown = 25f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

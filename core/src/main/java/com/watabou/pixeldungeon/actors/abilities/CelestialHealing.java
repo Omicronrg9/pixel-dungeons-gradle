@@ -23,7 +23,7 @@ public class CelestialHealing extends Ability {
 		manaCost = 50;
 		staminaCost = 0;
 		cooldown = 8f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

@@ -17,7 +17,7 @@
  */
 package com.watabou.pixeldungeon.items.weapon.melee;
 
-import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.Random;
 
@@ -33,7 +33,7 @@ public class RagingBlades extends MeleeWeapon {
 	}
 
 	@Override
-	public int damageRoll(Char owner) {
+	public int damageRoll(Hero owner) {
 		// More variable damage - high risk, high reward
 		int damage = super.damageRoll(owner);
 		// Chance for bonus damage (berserker rage)

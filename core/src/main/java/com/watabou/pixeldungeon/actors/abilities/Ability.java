@@ -14,7 +14,7 @@ public abstract class Ability {
 	protected int manaCost;
 	protected int staminaCost;
 	protected float cooldown;
-	protected int image = ItemSpriteSheet.SOMETHING;
+	protected int image = ItemSpriteSheet.SMTH;
 	
 	public abstract boolean execute(Hero hero, int target);
 	

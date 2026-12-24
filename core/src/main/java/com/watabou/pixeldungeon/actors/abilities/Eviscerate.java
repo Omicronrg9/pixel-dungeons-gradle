@@ -26,7 +26,7 @@ public class Eviscerate extends Ability {
 		manaCost = 0;
 		staminaCost = 50;
 		cooldown = 15f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

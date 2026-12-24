@@ -5,7 +5,7 @@
 package com.watabou.pixeldungeon.actors.abilities.aa;
 
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Blessed;
+import com.watabou.pixeldungeon.actors.buffs.DivineBlessing;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.pixeldungeon.utils.GLog;
@@ -23,7 +23,7 @@ public class DivineIntervention extends AAAbility {
 		manaCost = 50;
 		staminaCost = 0;
 		cooldown = 600f;  // 10 minute cooldown (effectively once per dungeon run)
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 
 		aaPointCost = 30;
 		requiredLevel = 15;
@@ -40,7 +40,7 @@ public class DivineIntervention extends AAAbility {
 
 		// Apply divine blessing
 		// TODO: Create DivineSafeguardBuff that prevents death once
-		Buff.affect(hero, Blessed.class, 100f);
+		Buff.affect(hero, DivineBlessing.class, 100f);
 
 		GLog.p("Your deity watches over you! Divine protection surrounds you!");
 

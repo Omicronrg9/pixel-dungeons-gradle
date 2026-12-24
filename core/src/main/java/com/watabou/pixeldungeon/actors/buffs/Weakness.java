@@ -24,7 +24,7 @@ import com.watabou.pixeldungeon.ui.BuffIndicator;
 
 public class Weakness extends FlavourBuff {
 
-	private static final float DURATION = 40f;
+	public static final float DURATION = 40f;
 
 	@Override
 	public int icon() {

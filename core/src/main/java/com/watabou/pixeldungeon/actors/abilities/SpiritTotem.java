@@ -24,7 +24,7 @@ public class SpiritTotem extends Ability {
 		manaCost = 50;
 		staminaCost = 0;
 		cooldown = 30f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

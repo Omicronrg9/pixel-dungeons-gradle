@@ -19,8 +19,6 @@ public abstract class Companion extends Mob {
 	
 	{
 		hostile = false;
-		ally = true;
-		intelligent = true;
 		state = HUNTING;
 	}
 	
@@ -68,7 +66,6 @@ public abstract class Companion extends Mob {
 		// Improve stats
 		HT += 5;
 		HP = HT;
-		attackSkill++;
 		defenseSkill++;
 		
 		GLog.p("Your companion grows stronger!");

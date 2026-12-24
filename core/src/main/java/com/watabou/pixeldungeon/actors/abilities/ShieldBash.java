@@ -8,7 +8,7 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Stun;
+import com.watabou.pixeldungeon.actors.buffs.Paralysis;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
@@ -28,7 +28,7 @@ public class ShieldBash extends Ability {
 		manaCost = 0;
 		staminaCost = 35;
 		cooldown = 12f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override
@@ -56,7 +56,7 @@ public class ShieldBash extends Ability {
 		enemy.damage(damage, this);
 
 		// Stun the target
-		Buff.prolong(enemy, Stun.class, 3f);
+		Buff.prolong(enemy, Paralysis.class, 3f);
 
 		GLog.p("You bash %s with your shield for %d damage!", enemy.name, damage);
 

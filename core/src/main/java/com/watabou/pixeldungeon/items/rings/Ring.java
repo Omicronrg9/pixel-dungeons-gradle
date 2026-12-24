@@ -355,7 +355,7 @@ public class Ring extends EquipableItem {
 		@Override
 		public boolean attachTo( Char target ) {
 
-			if (target instanceof Hero && ((Hero)target).heroClass == HeroClass.ROGUE && !isKnown()) {
+			if (target instanceof Hero && ((Hero)target).heroClass == HeroClass.SCOUT && !isKnown()) {
 				setKnown();
 				GLog.i( TXT_KNOWN, name() );
 				Badges.validateItemLevelAquired( Ring.this );
@@ -380,5 +380,9 @@ public class Ring extends EquipableItem {
 			
 			return true;
 		}
+	}
+	
+	protected String typicalRing() {
+		return "";
 	}
 }

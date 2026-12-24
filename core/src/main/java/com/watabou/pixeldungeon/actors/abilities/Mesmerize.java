@@ -27,7 +27,7 @@ public class Mesmerize extends Ability {
 		manaCost = 35;
 		staminaCost = 0;
 		cooldown = 12f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

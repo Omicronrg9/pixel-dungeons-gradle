@@ -29,7 +29,7 @@ public class ManaRegeneration extends AAAbility {
 		manaCost = 0;
 		staminaCost = 0;
 		cooldown = 0f;  // Passive
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 
 		aaPointCost = 5 * rank;  // Costs more for each rank
 		requiredLevel = 5 + (rank * 2);

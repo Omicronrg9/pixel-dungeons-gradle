@@ -26,7 +26,7 @@ public class Provoke extends Ability {
 		manaCost = 0;
 		staminaCost = 30;
 		cooldown = 10f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

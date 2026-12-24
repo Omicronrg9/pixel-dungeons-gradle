@@ -23,7 +23,7 @@ public class Thorncoat extends Ability {
 		manaCost = 35;
 		staminaCost = 0;
 		cooldown = 20f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

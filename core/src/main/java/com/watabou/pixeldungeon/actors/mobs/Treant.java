@@ -23,6 +23,7 @@ import com.watabou.pixeldungeon.actors.buffs.Poison;
 import com.watabou.pixeldungeon.items.potions.PotionOfHealing;
 import com.watabou.pixeldungeon.sprites.ShamanSprite; // Temporary sprite
 import com.watabou.utils.Random;
+import java.util.HashSet;
 
 public class Treant extends Mob {
 
@@ -38,9 +39,17 @@ public class Treant extends Mob {
 
 		loot = new PotionOfHealing();
 		lootChance = 0.25f;
-
-		immunities.add( Poison.class );
-		immunities.add( ToxicGas.class );
+	}
+	
+	private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+	static {
+		IMMUNITIES.add( Poison.class );
+		IMMUNITIES.add( ToxicGas.class );
+	}
+	
+	@Override
+	public HashSet<Class<?>> immunities() {
+		return IMMUNITIES;
 	}
 
 	@Override

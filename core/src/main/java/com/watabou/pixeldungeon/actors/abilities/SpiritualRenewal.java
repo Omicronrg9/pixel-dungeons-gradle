@@ -25,7 +25,7 @@ public class SpiritualRenewal extends Ability {
 		manaCost = 40;
 		staminaCost = 0;
 		cooldown = 15f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

@@ -18,7 +18,7 @@ public class InnoruuksCurseQuest extends HeritageQuest {
 
 	{
 		name = "Innoruuk's Curse";
-		image = ItemSpriteSheet.SCROLL_HOLDER;
+		image = ItemSpriteSheet.HOLDER;
 	}
 
 	public InnoruuksCurseQuest() {
@@ -57,7 +57,7 @@ public class InnoruuksCurseQuest extends HeritageQuest {
 			GLog.n("Dark power flows through you! You have obtained Innoruuk's Curse!");
 			Badges.validateItemLevelAquired(sword);
 		} else {
-			hero.belongings.drop(sword, hero.pos);
+			com.watabou.pixeldungeon.Dungeon.level.drop(sword, hero.pos).sprite.drop();
 		}
 	}
 

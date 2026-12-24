@@ -23,7 +23,7 @@ public class Regrowth extends Ability {
 		manaCost = 25;
 		staminaCost = 0;
 		cooldown = 10f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

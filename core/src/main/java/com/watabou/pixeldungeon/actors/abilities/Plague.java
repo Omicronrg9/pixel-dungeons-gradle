@@ -29,7 +29,7 @@ public class Plague extends Ability {
 		manaCost = 60;
 		staminaCost = 0;
 		cooldown = 25f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

@@ -12,7 +12,7 @@ import com.watabou.pixeldungeon.actors.buffs.Terror;
 import com.watabou.pixeldungeon.actors.buffs.Weakness;
 import com.watabou.pixeldungeon.items.Gold;
 import com.watabou.pixeldungeon.items.potions.PotionOfExperience;
-import com.watabou.pixeldungeon.items.rings.RingOfMight;
+import com.watabou.pixeldungeon.items.rings.RingOfPower;
 import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.items.wands.WandOfDisintegration;
 import com.watabou.pixeldungeon.levels.Level;
@@ -109,7 +109,7 @@ public class VenrilSathir extends Mob {
 
 		// Ring of Might
 		if (Random.Int(3) == 0) {
-			Dungeon.level.drop( new RingOfMight(), pos ).sprite.drop();
+			Dungeon.level.drop( new RingOfPower(), pos ).sprite.drop();
 		}
 
 		// Many scrolls of upgrade

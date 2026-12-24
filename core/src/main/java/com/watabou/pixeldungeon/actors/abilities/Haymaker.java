@@ -28,7 +28,7 @@ public class Haymaker extends Ability {
 		manaCost = 0;
 		staminaCost = 45;
 		cooldown = 12f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

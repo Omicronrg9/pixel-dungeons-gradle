@@ -22,6 +22,8 @@ import com.watabou.pixeldungeon.ui.BuffIndicator;
 
 public class Roots extends FlavourBuff {
 	
+	public static final float DURATION = 5f;
+	
 	@Override
 	public boolean attachTo( Char target ) {
 		if (!target.flying && super.attachTo( target )) {

@@ -8,7 +8,7 @@ import com.watabou.pixeldungeon.Dungeon;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Stun;
+import com.watabou.pixeldungeon.actors.buffs.Paralysis;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
@@ -28,7 +28,7 @@ public class FlyingKick extends Ability {
 		manaCost = 0;
 		staminaCost = 40;
 		cooldown = 10f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override
@@ -57,7 +57,7 @@ public class FlyingKick extends Ability {
 
 		// 50% chance to stun
 		if (Random.Int(2) == 0) {
-			Buff.prolong(enemy, Stun.class, 2f);
+			Buff.prolong(enemy, Paralysis.class, 2f);
 		}
 
 		GLog.p("You launch a flying kick at %s for %d damage!", enemy.name, damage);

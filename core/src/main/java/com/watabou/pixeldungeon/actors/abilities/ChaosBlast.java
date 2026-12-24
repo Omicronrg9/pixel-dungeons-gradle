@@ -10,7 +10,7 @@ import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.Burning;
 import com.watabou.pixeldungeon.actors.buffs.Poison;
-import com.watabou.pixeldungeon.actors.buffs.Chill;
+import com.watabou.pixeldungeon.actors.buffs.Slow;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.levels.Level;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
@@ -30,7 +30,7 @@ public class ChaosBlast extends Ability {
 		manaCost = 55;
 		staminaCost = 0;
 		cooldown = 12f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override
@@ -69,7 +69,7 @@ public class ChaosBlast extends Ability {
 				GLog.p("Chaos poisons %s for %d damage!", enemy.name, baseDamage);
 				break;
 			case 2:
-				Buff.prolong(enemy, Chill.class, 5f);
+				Buff.prolong(enemy, Slow.class, 5f);
 				GLog.p("Chaos freezes %s for %d damage!", enemy.name, baseDamage);
 				break;
 			case 3:

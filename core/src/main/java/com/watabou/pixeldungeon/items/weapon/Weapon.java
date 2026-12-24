@@ -104,10 +104,10 @@ abstract public class Weapon extends KindOfWeapon {
 		
 		if (this instanceof MissileWeapon) {
 			switch (hero.heroClass) {
-			case WARRIOR:
+			case FIGHTER:
 				encumbrance += 3;
 				break;
-			case HUNTRESS:
+			case PRIEST:
 				encumbrance -= 2;
 				break;
 			default:
@@ -123,7 +123,7 @@ abstract public class Weapon extends KindOfWeapon {
 	public float speedFactor( Hero hero ) {
 
 		int encumrance = STR - hero.STR();
-		if (this instanceof MissileWeapon && hero.heroClass == HeroClass.HUNTRESS) {
+		if (this instanceof MissileWeapon && hero.heroClass == HeroClass.PRIEST) {
 			encumrance -= 2;
 		}
 		
@@ -137,7 +137,7 @@ abstract public class Weapon extends KindOfWeapon {
 		
 		int damage = super.damageRoll( hero );
 		
-		if ((hero.rangedWeapon != null) == (hero.heroClass == HeroClass.HUNTRESS)) {
+		if ((hero.rangedWeapon != null) == (hero.heroClass == HeroClass.PRIEST)) {
 			int exStr = hero.STR() - STR;
 			if (exStr > 0) {
 				damage += Random.IntRange( 0, exStr );

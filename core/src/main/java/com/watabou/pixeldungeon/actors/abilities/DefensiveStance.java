@@ -5,6 +5,7 @@
 package com.watabou.pixeldungeon.actors.abilities;
 
 import com.watabou.pixeldungeon.actors.buffs.Buff;
+import com.watabou.pixeldungeon.actors.buffs.FlavourBuff;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.effects.Speck;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
@@ -38,18 +39,12 @@ public class DefensiveStance extends Ability {
 		GLog.p("You assume a defensive stance!");
 		
 		// Track action for class progression
-		hero.metrics.track("tank", 1);
+		hero.trackMetric("tank", 1);
 		
 		return true;
 	}
 	
-	public static class DefensiveStanceBuff extends Buff {
-		
-		@Override
-		public boolean act() {
-			spend(TICK);
-			return true;
-		}
+	public static class DefensiveStanceBuff extends FlavourBuff {
 		
 		@Override
 		public String toString() {

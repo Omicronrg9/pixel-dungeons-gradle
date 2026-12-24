@@ -26,6 +26,7 @@ import com.watabou.pixeldungeon.actors.buffs.Poison;
 import com.watabou.pixeldungeon.items.weapon.enchantments.Death;
 import com.watabou.pixeldungeon.sprites.SkeletonSprite;
 import com.watabou.utils.Random;
+import java.util.HashSet;
 
 public class UndeadKnight extends Mob {
 
@@ -41,10 +42,18 @@ public class UndeadKnight extends Mob {
 
 		loot = new Death();
 		lootChance = 0.1f;
-
-		immunities.add( Death.class );
-		immunities.add( Poison.class );
-		immunities.add( ToxicGas.class );
+	}
+	
+	private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+	static {
+		IMMUNITIES.add( Death.class );
+		IMMUNITIES.add( Poison.class );
+		IMMUNITIES.add( ToxicGas.class );
+	}
+	
+	@Override
+	public HashSet<Class<?>> immunities() {
+		return IMMUNITIES;
 	}
 
 	@Override

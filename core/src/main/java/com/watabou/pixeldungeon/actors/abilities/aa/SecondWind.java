@@ -23,7 +23,7 @@ public class SecondWind extends AAAbility {
 		manaCost = 0;
 		staminaCost = 0;  // Costs nothing - it's an emergency ability
 		cooldown = 180f;  // 3 minute cooldown
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 
 		aaPointCost = 10;
 		requiredLevel = 10;

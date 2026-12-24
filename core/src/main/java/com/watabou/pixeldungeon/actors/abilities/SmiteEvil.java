@@ -26,7 +26,7 @@ public class SmiteEvil extends Ability {
 		manaCost = 30;
 		staminaCost = 0;
 		cooldown = 8f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

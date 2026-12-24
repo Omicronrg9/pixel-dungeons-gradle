@@ -6,7 +6,7 @@ package com.watabou.pixeldungeon.items.weapon.melee;
 
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.buffs.Buff;
-import com.watabou.pixeldungeon.actors.buffs.Chill;
+import com.watabou.pixeldungeon.actors.buffs.Slow;
 import com.watabou.pixeldungeon.sprites.ItemSpriteSheet;
 import com.watabou.utils.Random;
 
@@ -25,7 +25,7 @@ public class FrostReaver extends MeleeWeapon {
 	public void proc( Char attacker, Char defender, int damage ) {
 		// 35% chance to chill
 		if (Random.Int(100) < 35) {
-			Buff.prolong(defender, Chill.class, 3f);
+			Buff.prolong(defender, Slow.class, 3f);
 		}
 	}
 

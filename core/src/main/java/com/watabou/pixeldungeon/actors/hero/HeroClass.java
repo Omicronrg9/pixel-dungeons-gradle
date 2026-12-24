@@ -1,5 +1,9 @@
 package com.watabou.pixeldungeon.actors.hero;
 
+import com.watabou.pixeldungeon.Assets;
+import com.watabou.pixeldungeon.Badges;
+import com.watabou.utils.Bundle;
+
 /**
  * HeroClass - EverQuest II class archetypes
  *
@@ -103,5 +107,34 @@ public enum HeroClass {
             case PRIEST -> 16;     // Moderate health
             case MAGE -> 14;       // Lowest health
         };
+    }
+
+    public String spritesheet() {
+        return switch (this) {
+            case FIGHTER -> Assets.WARRIOR;
+            case MAGE -> Assets.MAGE;
+            case SCOUT -> Assets.ROGUE;
+            case PRIEST -> Assets.HUNTRESS;
+        };
+    }
+
+    public Badges.Badge masteryBadge() {
+        return switch (this) {
+            case FIGHTER -> Badges.Badge.MASTERY_WARRIOR;
+            case MAGE -> Badges.Badge.MASTERY_MAGE;
+            case SCOUT -> Badges.Badge.MASTERY_ROGUE;
+            case PRIEST -> Badges.Badge.MASTERY_HUNTRESS;
+        };
+    }
+
+    private static final String CLASS = "class";
+
+    public void storeInBundle(Bundle bundle) {
+        bundle.put(CLASS, toString());
+    }
+
+    public static HeroClass restoreInBundle(Bundle bundle) {
+        String value = bundle.getString(CLASS);
+        return value.length() > 0 ? valueOf(value) : SCOUT;
     }
 }

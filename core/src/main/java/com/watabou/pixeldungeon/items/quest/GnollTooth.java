@@ -15,7 +15,7 @@ public class GnollTooth extends Item {
 
 	{
 		name = "Sabertooth gnoll fang";
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 		stackable = true;
 		unique = false;
 	}

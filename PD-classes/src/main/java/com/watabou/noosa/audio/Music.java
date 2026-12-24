@@ -1,5 +1,9 @@
 /*
- * Copyright (C) 2012-2015 Oleg Dolya
+ * Pixel Dungeon
+ * Copyright (C) 2012-2015  Oleg Dolya
+ *
+ * Shattered Pixel Dungeon
+ * Copyright (C) 2014-2016 Evan Debenham
  *
  * This program is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -32,7 +36,7 @@ public enum Music implements MediaPlayer.OnPreparedListener, MediaPlayer.OnError
 	private MediaPlayer player;
 	
 	private String lastPlayed;
-	private boolean lastLooping;
+	private boolean looping;
 	
 	private boolean enabled = true;
 	
@@ -45,8 +49,8 @@ public enum Music implements MediaPlayer.OnPreparedListener, MediaPlayer.OnError
 		stop();
 		
 		lastPlayed = assetName;
-		lastLooping = looping;
-		
+		this.looping = looping;
+
 		if (!enabled || assetName == null) {
 			return;
 		}
@@ -60,7 +64,6 @@ public enum Music implements MediaPlayer.OnPreparedListener, MediaPlayer.OnError
 			player.setDataSource( afd.getFileDescriptor(), afd.getStartOffset(), afd.getLength() );
 			player.setOnPreparedListener( this );
 			player.setOnErrorListener( this );
-			player.setLooping( looping );
 			player.prepareAsync();
 			
 		} catch (IOException e) {
@@ -79,6 +82,7 @@ public enum Music implements MediaPlayer.OnPreparedListener, MediaPlayer.OnError
 	@Override
 	public void onPrepared( MediaPlayer player ) {
 		player.start();
+		player.setLooping(looping);
 	}
 	
 	@Override
@@ -99,6 +103,7 @@ public enum Music implements MediaPlayer.OnPreparedListener, MediaPlayer.OnError
 	public void resume() {
 		if (player != null) {
 			player.start();
+			player.setLooping(looping);
 		}
 	}
 	
@@ -126,7 +131,7 @@ public enum Music implements MediaPlayer.OnPreparedListener, MediaPlayer.OnError
 			stop();
 		} else
 		if (!isPlaying() && value) {
-			play( lastPlayed, lastLooping );
+			play( lastPlayed, looping );
 		}
 	}
 	

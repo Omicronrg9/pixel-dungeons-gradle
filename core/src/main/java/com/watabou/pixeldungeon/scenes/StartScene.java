@@ -158,7 +158,7 @@ public class StartScene extends PixelScene {
 		float centralHeight = buttonY - title.y - title.height();
 		
 		HeroClass[] classes = {
-			HeroClass.WARRIOR, HeroClass.MAGE, HeroClass.ROGUE, HeroClass.HUNTRESS	
+			HeroClass.FIGHTER, HeroClass.MAGE, HeroClass.SCOUT, HeroClass.PRIEST	
 		};
 		for (HeroClass cl : classes) {
 			ClassShield shield = new ClassShield( cl );
@@ -260,7 +260,7 @@ public class StartScene extends PixelScene {
 		}
 		shields.get( curClass = cl ).highlight( true );
 		
-		if (cl != HeroClass.HUNTRESS || huntressUnlocked) {
+		if (cl != HeroClass.PRIEST || huntressUnlocked) {
 		
 			unlock.visible = false;
 			

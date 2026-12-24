@@ -6,6 +6,7 @@ package com.watabou.pixeldungeon.items.weapon.melee;
 
 import com.watabou.pixeldungeon.actors.Char;
 import com.watabou.pixeldungeon.actors.hero.Hero;
+import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.Invisibility;
 import com.watabou.pixeldungeon.effects.particles.ShadowParticle;
 import com.watabou.pixeldungeon.items.weapon.melee.MeleeWeapon;
@@ -15,20 +16,21 @@ import com.watabou.utils.Random;
 
 public class VoidBlade extends MeleeWeapon {
 
+	public VoidBlade() {
+		super( 2, 1f, 1f );
+	}
+	
 	{
 		name = "void blade";
 		image = ItemSpriteSheet.SWORD;
 		
-		tier = 2;
 		STR = 9;
-		MIN = 2;
-		MAX = 14;
 		
 		unique = true;
 	}
 	
 	@Override
-	public int proc( Char attacker, Char defender, int damage ) {
+	public void proc( Char attacker, Char defender, int damage ) {
 		
 		if (attacker instanceof Hero) {
 			
@@ -38,13 +40,11 @@ public class VoidBlade extends MeleeWeapon {
 				attacker.sprite.emitter().burst( ShadowParticle.UP, 5 );
 				
 				// Grant brief invisibility after attack
-				Invisibility.affect( attacker, 2f );
+				Buff.affect( attacker, Invisibility.class, 2f );
 				
-				return damage + Random.Int( 3, 8 );
+				defender.damage( Random.Int( 3, 8 ), this );
 			}
 		}
-		
-		return damage;
 	}
 	
 	@Override

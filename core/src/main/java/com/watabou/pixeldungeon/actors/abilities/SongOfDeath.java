@@ -27,7 +27,7 @@ public class SongOfDeath extends Ability {
 		manaCost = 50;
 		staminaCost = 0;
 		cooldown = 25f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

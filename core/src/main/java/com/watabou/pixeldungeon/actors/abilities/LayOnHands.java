@@ -21,7 +21,7 @@ public class LayOnHands extends Ability {
 		manaCost = 40;
 		staminaCost = 0;
 		cooldown = 120f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

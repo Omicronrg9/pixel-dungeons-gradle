@@ -338,11 +338,11 @@ public class Dungeon {
 	
 	public static String gameFile( HeroClass cl ) {
 		switch (cl) {
-		case WARRIOR:
+		case FIGHTER:
 			return WR_GAME_FILE;
 		case MAGE:
 			return MG_GAME_FILE;
-		case HUNTRESS:
+		case PRIEST:
 			return RN_GAME_FILE;
 		default:
 			return RG_GAME_FILE;
@@ -351,11 +351,11 @@ public class Dungeon {
 	
 	private static String depthFile( HeroClass cl ) {
 		switch (cl) {
-		case WARRIOR:
+		case FIGHTER:
 			return WR_DEPTH_FILE;
 		case MAGE:
 			return MG_DEPTH_FILE;
-		case HUNTRESS:
+		case PRIEST:
 			return RN_DEPTH_FILE;
 		default:
 			return RG_DEPTH_FILE;

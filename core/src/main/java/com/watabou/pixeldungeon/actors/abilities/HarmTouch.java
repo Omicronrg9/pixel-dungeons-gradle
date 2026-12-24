@@ -26,7 +26,7 @@ public class HarmTouch extends Ability {
 		manaCost = 50;
 		staminaCost = 0;
 		cooldown = 600f;  // 10 minute cooldown - once per dungeon run
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

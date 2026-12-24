@@ -5,6 +5,7 @@
 package com.watabou.pixeldungeon.actors.abilities;
 
 import com.watabou.pixeldungeon.actors.Actor;
+import com.watabou.pixeldungeon.actors.buffs.Buff;
 import com.watabou.pixeldungeon.actors.buffs.Invisibility;
 import com.watabou.pixeldungeon.actors.hero.Hero;
 import com.watabou.pixeldungeon.effects.particles.ShadowParticle;
@@ -64,13 +65,13 @@ public class ShadowStep extends Ability {
 		hero.sprite.emitter().burst(ShadowParticle.CURSE, 8);
 		
 		// Grant brief invisibility
-		Invisibility.affect(hero, 3f);
+		Buff.affect(hero, Invisibility.class, 3f);
 		
 		Sample.INSTANCE.play(Assets.SND_TELEPORT);
 		GLog.p("You step through the shadows!");
 		
 		// Track action for class progression
-		hero.metrics.track("stealth", 1);
+		hero.trackMetric("stealth", 1);
 		
 		return true;
 	}

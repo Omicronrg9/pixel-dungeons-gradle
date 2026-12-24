@@ -18,7 +18,7 @@ public class FieryAvengerQuest extends HeritageQuest {
 
 	{
 		name = "The Fiery Avenger";
-		image = ItemSpriteSheet.SCROLL_HOLDER;
+		image = ItemSpriteSheet.HOLDER;
 	}
 
 	public FieryAvengerQuest() {
@@ -56,7 +56,7 @@ public class FieryAvengerQuest extends HeritageQuest {
 			GLog.p("The flames of righteousness ignite! You have obtained the Fiery Avenger!");
 			Badges.validateItemLevelAquired(sword);
 		} else {
-			hero.belongings.drop(sword, hero.pos);
+			com.watabou.pixeldungeon.Dungeon.level.drop(sword, hero.pos).sprite.drop();
 		}
 	}
 

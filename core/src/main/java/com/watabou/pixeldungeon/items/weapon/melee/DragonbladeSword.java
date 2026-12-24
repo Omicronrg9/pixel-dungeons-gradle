@@ -14,29 +14,28 @@ import com.watabou.utils.Random;
 
 public class DragonbladeSword extends MeleeWeapon {
 
+	public DragonbladeSword() {
+		super( 2, 1f, 1f );
+	}
+	
 	{
 		name = "dragonblade sword";
 		image = ItemSpriteSheet.SWORD;
 		
-		tier = 2;
 		STR = 12;
-		MIN = 3;
-		MAX = 15;
 		
 		unique = true;
 	}
 	
 	@Override
-	public int proc( Char attacker, Char defender, int damage ) {
+	public void proc( Char attacker, Char defender, int damage ) {
 		
 		if (Random.Int( 6 ) == 0) {
 			// Dragon fire proc
 			GLog.w( "The dragonblade erupts in flames!" );
 			defender.sprite.emitter().burst( FlameParticle.FACTORY, 5 );
-			return damage + Random.Int( 4, 8 );
+			defender.damage( Random.Int( 4, 8 ), this );
 		}
-		
-		return damage;
 	}
 	
 	@Override

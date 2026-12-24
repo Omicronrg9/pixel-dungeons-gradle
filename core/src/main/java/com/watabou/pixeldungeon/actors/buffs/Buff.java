@@ -51,6 +51,10 @@ public class Buff extends Actor {
 		return BuffIndicator.NONE;
 	}
 	
+	public String desc() {
+		return "";
+	}
+	
 	public static<T extends Buff> T append( Char target, Class<T> buffClass ) {
 		try {
 			T buff = buffClass.newInstance();

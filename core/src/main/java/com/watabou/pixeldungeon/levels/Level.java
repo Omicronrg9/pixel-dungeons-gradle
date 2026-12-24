@@ -836,7 +836,7 @@ public abstract class Level implements Bundlable {
 					fieldOfView[p + WIDTH] = true;
 					fieldOfView[p - WIDTH] = true;
 				}
-			} else if (c == Dungeon.hero && ((Hero)c).heroClass == HeroClass.HUNTRESS) {
+			} else if (c == Dungeon.hero && ((Hero)c).heroClass == HeroClass.PRIEST) {
 				for (Mob mob : mobs) {
 					int p = mob.pos;
 					if (distance( c.pos, p) == 2) {

@@ -28,6 +28,7 @@ import com.watabou.pixeldungeon.GamesInProgress;
 import com.watabou.pixeldungeon.ResultDescriptions;
 import com.watabou.pixeldungeon.actors.Actor;
 import com.watabou.pixeldungeon.actors.Char;
+import com.watabou.pixeldungeon.actors.Deity;
 import com.watabou.pixeldungeon.actors.abilities.Ability;
 import com.watabou.pixeldungeon.actors.buffs.Barkskin;
 import com.watabou.pixeldungeon.actors.buffs.Bleeding;
@@ -142,20 +143,7 @@ public class Hero extends Char {
 	public void trackMetric(String actionType, int value) {
 		metrics.track(actionType, value);
 	}
-
-	/**
-	 * Apply racial bonuses from EverQuest II race to the hero's Four Pillars stats
-	 */
-	public void applyRacialBonuses() {
-		if (heroRace != null) {
-			durability += heroRace.getDurabilityBonus();
-			mysticism += heroRace.getMysticismBonus();
-			skill += heroRace.getSkillBonus();
-			presence += heroRace.getPresenceBonus();
-		}
-	}
-
-	private static final String TXT_LEAVE = "Your journey in EverQuest II continues...";
+	private static final String TXT_LEAVE = "Your journey in NeverQuest continues...";
 	
 	private static final String TXT_LEVEL_UP = "level up!";
 	
@@ -176,14 +164,19 @@ public class Hero extends Char {
 	
 	public HeroClass heroClass = HeroClass.SCOUT;
 	public HeroSubClass subClass = HeroSubClass.NONE;
-	public HeroRace heroRace = HeroRace.HUMAN;  // EverQuest II race
-	public com.watabou.pixeldungeon.actors.Deity deity = com.watabou.pixeldungeon.actors.Deity.NONE;  // EQ2 deity worship
-
+	public HeroRace heroRace = null;
+	public Deity deity = null;
+	
 	// Four Pillars of Hollowroot Vale
+	public int baseDurability = 12;
+	public int baseMysticism = 10;
+	public int baseSkill = 10;
+	public int basePresence = 10;
 	public int durability = 12;   // D.A.D. - Durability (health, defense, physical resilience)
 	public int mysticism = 10;    // M.A.D. - Mysticism (mana, spell power, magical defense)
 	public int skill = 10;        // S.A.D. - Skill (accuracy, evasion, critical, stealth)
 	public int presence = 10;     // P.A.D. - Presence (charisma, awareness, companion power)
+	public int STR = STARTING_STR;
 	
 	// Additional stats
 	public int spellPower = 0;    // Magic amplification
@@ -195,7 +188,7 @@ public class Hero extends Char {
 	public HeroAction curAction = null;
 	public HeroAction lastAction = null;
 	
-	private Char enemy;
+	public Char enemy;
 	
 	public Armor.Glyph killerGlyph = null;
 	
@@ -285,9 +278,6 @@ private static final String EXPERIENCE  = "exp";
 		if (subClass != null) {
 			bundle.put( "subClass", subClass.name() );
 		}
-		if (heroRace != null) {
-			bundle.put( "heroRace", heroRace.name() );
-		}
 
 		bundle.put( DURABILITY, durability );
 		bundle.put( MYSTICISM, mysticism );
@@ -321,15 +311,7 @@ private static final String EXPERIENCE  = "exp";
 		if (subClassName != null && !subClassName.isEmpty()) {
 			// subClass = HeroSubClass.valueOf( subClassName );
 		}
-
-		String raceClassName = bundle.getString( "heroRace" );
-		if (raceClassName != null && !raceClassName.isEmpty()) {
-			try {
-				heroRace = HeroRace.valueOf( raceClassName );
-			} catch (Exception e) {
-				heroRace = HeroRace.HUMAN;  // Default fallback
-			}
-		}
+		
 
 		durability = bundle.getInt( DURABILITY );
 		mysticism = bundle.getInt( MYSTICISM );
@@ -416,9 +398,9 @@ private static final String EXPERIENCE  = "exp";
 			return (int)(durability * evasion / Math.pow( 1.5, aEnc ));
 		} else {
 			
-			if (heroClass == HeroClass.ROGUE) {
+			if (heroClass == HeroClass.SCOUT) {
 				
-				if (curAction != null && subClass == HeroSubClass.FREERUNNER && !isStarving()) {
+				if (curAction != null && subClass == HeroSubClass.SWASHBUCKLER && !isStarving()) {
 					evasion *= 2;
 				}
 				
@@ -462,7 +444,7 @@ private static final String EXPERIENCE  = "exp";
 		} else {
 			
 			float speed = super.speed();
-			return ((HeroSprite)sprite).sprint( subClass == HeroSubClass.FREERUNNER && !isStarving() ) ? 1.6f * speed : speed;
+			return ((HeroSprite)sprite).sprint( subClass == HeroSubClass.SWASHBUCKLER && !isStarving() ) ? 1.6f * speed : speed;
 			
 		}
 	}
@@ -933,12 +915,12 @@ private static final String EXPERIENCE  = "exp";
 			}
 			
 			switch (subClass) {
-			case DRAKESTRIKE_GUARDIAN -> {
+			case GUARDIAN -> {
 				if (wep instanceof MeleeWeapon) {
 					damage += Buff.affect( this, Combo.class ).hit( enemy, damage );
 				}
 			}
-			case ABYSSAL_VOIDWALKER -> {
+			case WARLOCK -> {
 				if (wep instanceof Wand) {
 					Wand wand = (Wand)wep;
 					if (wand.curCharges >= wand.maxCharges) {
@@ -955,7 +937,7 @@ private static final String EXPERIENCE  = "exp";
 					damage += wand.curCharges;
 				}
 			}
-			case SNIPER -> {
+			case RANGER -> {
 				if (rangedWeapon != null) {
 					Buff.prolong( this, SnipersMark.class, attackDelay() * 1.1f ).object = enemy.id();
 				}
@@ -1167,10 +1149,10 @@ private static final String EXPERIENCE  = "exp";
 
 			// Class-specific pillar bonuses
 			switch (heroClass) {
-				case WARRIOR -> durability += 2;
+				case FIGHTER -> durability += 2;
 				case MAGE -> mysticism += 2;
-				case ROGUE -> skill += 2;
-				case HUNTRESS -> presence += 2;
+				case SCOUT -> skill += 2;
+				case PRIEST -> presence += 2;
 			}
 
 			// Update derived stats again after class bonus
@@ -1217,7 +1199,7 @@ private static final String EXPERIENCE  = "exp";
 	
 	void updateAwareness() {
 		awareness = (float)(1 - Math.pow( 
-			(heroClass == HeroClass.ROGUE ? 0.85 : 0.90), 
+			(heroClass == HeroClass.SCOUT ? 0.85 : 0.90), 
 			(1 + Math.min( lvl,  9 )) * 0.5 
 		));
 	}

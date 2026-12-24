@@ -15,7 +15,7 @@ public class DragonScale extends Item {
 
 	{
 		name = "red dragon scale";
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 		stackable = true;
 	}
 

@@ -64,7 +64,7 @@ public class Food extends Item {
 			GLog.i( message );
 			
 			switch (hero.heroClass) {
-			case WARRIOR:
+			case FIGHTER:
 				if (hero.HP < hero.HT) {
 					hero.HP = Math.min( hero.HP + 5, hero.HT );
 					hero.sprite.emitter().burst( Speck.factory( Speck.HEALING ), 1 );
@@ -74,10 +74,12 @@ public class Food extends Item {
 				hero.belongings.charge( false );
 				ScrollOfRecharging.charge( hero );
 				break;
-			case ROGUE:
-			case HUNTRESS:
+			case SCOUT:
+			case PRIEST:
 				break;
 			}
+			
+			satisfy( hero );
 			
 			hero.sprite.operate( hero.pos );
 			hero.busy();
@@ -94,6 +96,9 @@ public class Food extends Item {
 			super.execute( hero, action );
 			
 		}
+	}
+	
+	protected void satisfy( Hero hero ) {
 	}
 	
 	@Override

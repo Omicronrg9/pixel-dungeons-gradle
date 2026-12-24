@@ -12,7 +12,7 @@ public class BowOfTheWoodElf extends MeleeWeapon {
 
 	{
 		name = "Bow of the Wood Elf";
-		image = ItemSpriteSheet.CROSSBOW;
+		image = ItemSpriteSheet.BOOMERANG;
 	}
 
 	public BowOfTheWoodElf() {

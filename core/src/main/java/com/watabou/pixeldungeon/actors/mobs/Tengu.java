@@ -79,16 +79,16 @@ public class Tengu extends Mob {
 		
 		Badges.Badge badgeToCheck = null;
 		switch (Dungeon.hero.heroClass) {
-		case WARRIOR:
+		case FIGHTER:
 			badgeToCheck = Badge.MASTERY_WARRIOR;
 			break;
 		case MAGE:
 			badgeToCheck = Badge.MASTERY_MAGE;
 			break;
-		case ROGUE:
+		case SCOUT:
 			badgeToCheck = Badge.MASTERY_ROGUE;
 			break;
-		case HUNTRESS:
+		case PRIEST:
 			badgeToCheck = Badge.MASTERY_HUNTRESS;
 			break;
 		}

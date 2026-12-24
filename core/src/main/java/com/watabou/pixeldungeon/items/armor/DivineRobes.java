@@ -13,14 +13,15 @@ import com.watabou.utils.Random;
 
 public class DivineRobes extends Armor {
 
+	public DivineRobes() {
+		super( 1 );
+	}
+	
 	{
 		name = "divine robes";
-		image = ItemSpriteSheet.ARMOR_ROBE;
+		image = ItemSpriteSheet.ARMOR_CLOTH;
 		
 		STR = 6;
-		DR = 1;
-		
-		tier = 1;
 	}
 	
 	@Override

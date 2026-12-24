@@ -594,16 +594,16 @@ public class Badges {
 			
 			if (badge == Badge.BOSS_SLAIN_1) {
 				switch (Dungeon.hero.heroClass) {
-				case WARRIOR:
+				case FIGHTER:
 					badge = Badge.BOSS_SLAIN_1_WARRIOR;
 					break;
 				case MAGE:
 					badge = Badge.BOSS_SLAIN_1_MAGE;
 					break;
-				case ROGUE:
+				case SCOUT:
 					badge = Badge.BOSS_SLAIN_1_ROGUE;
 					break;
-				case HUNTRESS:
+				case PRIEST:
 					badge = Badge.BOSS_SLAIN_1_HUNTRESS;
 					break;
 				}
@@ -628,7 +628,7 @@ public class Badges {
 			} else
 			if (badge == Badge.BOSS_SLAIN_3) {
 				switch (Dungeon.hero.subClass) {
-				case GLADIATOR:
+				case GUARDIAN:
 					badge = Badge.BOSS_SLAIN_3_GLADIATOR;
 					break;
 				case BERSERKER:
@@ -637,16 +637,16 @@ public class Badges {
 				case WARLOCK:
 					badge = Badge.BOSS_SLAIN_3_WARLOCK;
 					break;
-				case BATTLEMAGE:
+				case WIZARD:
 					badge = Badge.BOSS_SLAIN_3_BATTLEMAGE;
 					break;
-				case FREERUNNER:
+				case SWASHBUCKLER:
 					badge = Badge.BOSS_SLAIN_3_FREERUNNER;
 					break;
 				case ASSASSIN:
 					badge = Badge.BOSS_SLAIN_3_ASSASSIN;
 					break;
-				case SNIPER:
+				case RANGER:
 					badge = Badge.BOSS_SLAIN_3_SNIPER;
 					break;
 				case WARDEN:
@@ -685,16 +685,16 @@ public class Badges {
 		
 		Badge badge = null;
 		switch (Dungeon.hero.heroClass) {
-		case WARRIOR:
+		case FIGHTER:
 			badge = Badge.MASTERY_WARRIOR;
 			break;
 		case MAGE:
 			badge = Badge.MASTERY_MAGE;
 			break;
-		case ROGUE:
+		case SCOUT:
 			badge = Badge.MASTERY_ROGUE;
 			break;
-		case HUNTRESS:
+		case PRIEST:
 			badge = Badge.MASTERY_HUNTRESS;
 			break;
 		}
@@ -765,16 +765,16 @@ public class Badges {
 		displayBadge( badge );
 
 		switch (Dungeon.hero.heroClass) {
-		case WARRIOR:
+		case FIGHTER:
 			badge = Badge.VICTORY_WARRIOR;
 			break;
 		case MAGE:
 			badge = Badge.VICTORY_MAGE;
 			break;
-		case ROGUE:
+		case SCOUT:
 			badge = Badge.VICTORY_ROGUE;
 			break;
-		case HUNTRESS:
+		case PRIEST:
 			badge = Badge.VICTORY_HUNTRESS;
 			break;
 		}

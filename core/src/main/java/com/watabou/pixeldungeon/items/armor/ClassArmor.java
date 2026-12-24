@@ -45,16 +45,16 @@ abstract public class ClassArmor extends Armor {
 		ClassArmor classArmor = null;
 		
 		switch (owner.heroClass) {
-		case WARRIOR:
+		case FIGHTER:
 			classArmor = new WarriorArmor();
 			break;
-		case ROGUE:
+		case SCOUT:
 			classArmor = new RogueArmor();
 			break;
 		case MAGE:
 			classArmor = new MageArmor();
 			break;
-		case HUNTRESS:
+		case PRIEST:
 			classArmor = new HuntressArmor();
 			break;
 		}

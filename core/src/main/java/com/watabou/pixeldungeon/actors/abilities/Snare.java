@@ -27,7 +27,7 @@ public class Snare extends Ability {
 		manaCost = 20;
 		staminaCost = 15;
 		cooldown = 10f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

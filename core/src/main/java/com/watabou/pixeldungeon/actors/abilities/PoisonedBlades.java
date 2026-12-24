@@ -21,7 +21,7 @@ public class PoisonedBlades extends Ability {
 		manaCost = 0;
 		staminaCost = 30;
 		cooldown = 20f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

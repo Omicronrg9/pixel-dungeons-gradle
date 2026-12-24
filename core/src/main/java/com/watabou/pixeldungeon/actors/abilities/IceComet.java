@@ -32,7 +32,7 @@ public class IceComet extends Ability {
 		manaCost = 60;
 		staminaCost = 0;
 		cooldown = 12f;
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 	}
 
 	@Override

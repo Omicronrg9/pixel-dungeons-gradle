@@ -12,6 +12,7 @@ import com.watabou.pixeldungeon.items.scrolls.ScrollOfUpgrade;
 import com.watabou.pixeldungeon.items.weapon.enchantments.Death;
 import com.watabou.pixeldungeon.sprites.SkeletonSprite;
 import com.watabou.utils.Random;
+import java.util.HashSet;
 
 /**
  * Lord Darish - Named undead knight from the Commonlands
@@ -31,10 +32,18 @@ public class LordDarish extends UndeadKnight {
 
 		loot = new ScrollOfUpgrade();
 		lootChance = 0.4f;
-
-		immunities.add( Death.class );
-		immunities.add( Poison.class );
-		immunities.add( ToxicGas.class );
+	}
+	
+	private static final HashSet<Class<?>> IMMUNITIES = new HashSet<Class<?>>();
+	static {
+		IMMUNITIES.add( Death.class );
+		IMMUNITIES.add( Poison.class );
+		IMMUNITIES.add( ToxicGas.class );
+	}
+	
+	@Override
+	public HashSet<Class<?>> immunities() {
+		return IMMUNITIES;
 	}
 
 	@Override

@@ -15,7 +15,7 @@ public class OrcishBelt extends Item {
 
 	{
 		name = "Crushbone orc belt";
-		image = ItemSpriteSheet.SOMETHING;
+		image = ItemSpriteSheet.SMTH;
 		stackable = true;
 		unique = false;
 	}

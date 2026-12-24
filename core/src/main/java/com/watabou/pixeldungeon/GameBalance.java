@@ -184,7 +184,7 @@ public class GameBalance {
 	/**
 	 * Calculate HP from durability stat
 	 */
-	public static int calculateMaxHP(int basHP, int durability) {
+	public static int calculateMaxHP(int baseHP, int durability) {
 		return baseHP + (int)(durability * DURABILITY_TO_HP);
 	}
 
